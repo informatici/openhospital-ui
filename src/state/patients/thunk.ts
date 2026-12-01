@@ -22,6 +22,13 @@ export const searchPatient = createAsyncThunk(
 				.then((result) => (result ? [result] : []))
 				.catch((error) => thunkApi.rejectWithValue(error.response));
 		}
+		if (values.existingCode) {
+			return firstValueFrom(
+				wrapper(() => api.searchPatientByExistingCode({ existingCode: values.existingCode })),
+			)
+				.then((result) => (result ? [result] : []))
+				.catch((error) => thunkApi.rejectWithValue(error.response));
+		}
 		return firstValueFrom(
 			wrapper(() =>
 				api.searchPatient({

@@ -231,6 +231,25 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 				<div className="row start-sm center-xs">
 					<div className="patientDataForm__item">
 						<TextField
+							field={formik.getFieldProps("existingCode")}
+							theme="regular"
+							label={t("patient.existingCode")}
+							isValid={isValid("existingCode")}
+							errorText={getErrorText("existingCode")}
+							onBlur={formik.handleBlur}
+							disabled={isLoading}
+							required={
+							isFieldSuggested(formCustomization, "existingCode")
+								? FIELD_VALIDATION.SUGGESTED
+								: FIELD_VALIDATION.IDLE
+							}
+							maxLength={20}
+						/>
+					</div>
+				</div>
+				<div className="row start-sm center-xs">
+					<div className="patientDataForm__item">
+						<TextField
 							field={formik.getFieldProps('firstName')}
 							theme="regular"
 							label={t('patient.firstname')}

@@ -90,6 +90,9 @@ export const EditPatientActivity = () => {
 		if (isEmpty(patient.data) && patient.status === 'IDLE') {
 			dispatch(getPatient(id ?? ''));
 		}
+		if (patient) {
+			console.log('patient', patient);
+		}
 	}, [dispatch, patient, id]);
 
 	useEffect(() => {
