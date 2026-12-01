@@ -134,7 +134,7 @@ export const updateFields = (
 	return produce(fields, (draft: Record<string, any>) => {
 		Object.keys(values ?? {}).forEach((key) => {
 			if (draft[key as string]) {
-				draft[key as string].value = values?.[key as keyof PatientDTO];
+				draft[key as string].value = values?.[key as keyof PatientDTO] ?? "";
 				return;
 			}
 		});

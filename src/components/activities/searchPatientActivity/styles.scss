@@ -138,6 +138,15 @@
         margin: 0px;
       }
     }
+    .searchPatient__existingCode {
+      width: 73%;
+      @include susy-media($smartphone) {
+        width: 100%;
+      }
+      .MuiFormControl-marginDense {
+        margin: 0px;
+      }
+    }
     .row {
       @include susy-media($smartphone) {
         width: 100%;
@@ -149,6 +158,16 @@
   }
 
   .searchPatient__formItem {
+    margin: 5px 10px;
+    @include susy-media($smartphone) {
+      margin: 10px 0px;
+    }
+    .MuiFormControl-marginDense {
+      width: 100%;
+    }
+  }
+
+  .searchPatient__existingCode {
     margin: 5px 10px;
     @include susy-media($smartphone) {
       margin: 10px 0px;
