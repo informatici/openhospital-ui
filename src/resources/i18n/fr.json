@@ -417,6 +417,7 @@
 		"managebills": "Gérer les factures",
 		"billrecords": " Les factures enregistrées",
 		"visits": "Visites",
+		"reports": "Rapports",
 		"patients": "Patients",
 		"consultancy": "Consultations",
 		"administration": "Administration",
@@ -483,6 +484,34 @@
 			"opd_admission": "OPD/Admission",
 			"admission": "Admission",
 			"opd": "OPD"
+		}
+	},
+	"reports": {
+		"title": "Rapports",
+		"description": "Parcourir les rapports statistiques disponibles ou télécharger les listes d'examinations et de maladies.",
+		"listsTitle": "Listes disponibles",
+		"examsList": "Liste des examens",
+		"diseasesList": "Liste des maladies",
+		"statisticsTitle": "Rapports statistiques",
+		"noReports": "Aucun rapport statistique disponible.",
+		"download": "Télécharger",
+		"columns": {
+			"name": "Rapport",
+			"actions": "Actions"
+		},
+		"parameters": {
+			"none": "Ce rapport ne requiert aucun paramètre.",
+			"dateFrom": "Date de début",
+			"dateTo": "Date de fin",
+			"month": "Mois",
+			"year": "Année",
+			"format": "Format du fichier"
+		},
+		"errors": {
+			"load": "Impossible de charger les rapports.",
+			"download": "Impossible de télécharger le rapport.",
+			"invalidDateRange": "La date de fin doit être identique ou postérieure à la date de début.",
+			"unsupportedParameters": "Ce rapport utilise des paramètres non pris en charge: {{parameters}}."
 		}
 	},
 	"common": {

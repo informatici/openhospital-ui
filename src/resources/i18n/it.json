@@ -417,6 +417,7 @@
 		"managebills": "Gestisci pagamenti",
 		"billrecords": "Pagamenti",
 		"visits": "Visita",
+    	"reports": "Rapporti",
 		"patients": "Pazienti",
 		"consultancy": "Consulenza",
 		"administration": "Amministrazione",
@@ -483,6 +484,34 @@
 			"opd_admission": "OPD/Ricovero",
 			"admission": "Ricovero",
 			"opd": "OPD"
+		}
+	},
+  "reports": {
+		"title": "Rapporti",
+		"description": "Sfoglia i rapporti statistici disponibili o scarica gli elenchi degli esami e delle malattie.",
+		"listsTitle": "Elenchi disponibili",
+		"examsList": "Elenco degli esami",
+		"diseasesList": "Elenco delle malattie",
+		"statisticsTitle": "Rapporti statistici",
+		"noReports": "Nessun rapporto statistico disponibile.",
+		"download": "Scarica",
+		"columns": {
+			"name": "Rapporto",
+			"actions": "Azioni"
+		},
+		"parameters": {
+			"none": "Questo rapporto non richiede alcun parametro.",
+			"dateFrom": "Data di inizio",
+			"dateTo": "Data di fine",
+			"month": "Mese",
+			"year": "Anno",
+			"format": "Formato del file"
+		},
+		"errors": {
+			"load": "Impossibile caricare i rapporti.",
+			"download": "Impossibile scaricare il rapporto.",
+			"invalidDateRange": "La date di fine deve essere identica o successiva alla date di inizio.",
+			"unsupportedParameters": "Questo rapporto utilizza parametri non supportati: {{parameters}}."
 		}
 	},
 	"common": {
