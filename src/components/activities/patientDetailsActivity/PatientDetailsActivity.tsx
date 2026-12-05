@@ -80,6 +80,7 @@ const PatientDetailsActivity = () => {
 		useState<TActivityTransitionState>('IDLE');
 	const [isOpen, setIsOpen] = useState(false);
 	const [anonymizeOpen, setAnonymizeOpen] = useState(false);
+	const [anonymizeError, setAnonymizeError] = useState<string>();
 
 	const handleAnonymize = () => {
 		const code = patient.data?.code;
@@ -90,9 +91,13 @@ const PatientDetailsActivity = () => {
 			.unwrap()
 			.then(() => {
 				setAnonymizeOpen(false);
+				setAnonymizeError(undefined);
 				dispatch(getPatient(String(code)));
 			})
-			.catch(() => setAnonymizeOpen(false));
+			.catch((error) => {
+				setAnonymizeOpen(false);
+				setAnonymizeError(error?.message || t('common.somethingwrong'));
+			});
 	};
 
 	const location = useLocation();
@@ -297,19 +302,27 @@ const PatientDetailsActivity = () => {
 											</div>
 										</Permission>
 
-										<Permission require="patient.anonymize">
-											<div className="patientDetails__personalData_edit_button_wrapper">
-												<div className="patientDetails__personalData_edit_button">
-													<Button
-														type="button"
-														variant="contained"
-														color="error"
-														onClick={() => setAnonymizeOpen(true)}
-													>
-														<span>{t('patient.anonymize.button')}</span>
-													</Button>
-												</div>
+										{!!anonymizeError && (
+											<div className="patientDetails__administrativeFlag">
+												<AlertBox type="error" message={anonymizeError} />
 											</div>
+										)}
+
+										<Permission require="patient.anonymize">
+											{!patient.data?.anonymized && (
+												<div className="patientDetails__personalData_edit_button_wrapper">
+													<div className="patientDetails__personalData_edit_button">
+														<Button
+															type="button"
+															variant="contained"
+															color="error"
+															onClick={() => setAnonymizeOpen(true)}
+														>
+															<span>{t('patient.anonymize.button')}</span>
+														</Button>
+													</div>
+												</div>
+											)}
 										</Permission>
 
 										<ConfirmationDialog

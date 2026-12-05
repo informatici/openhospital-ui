@@ -295,7 +295,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							onBlur={onBlurCallback('sex')}
 							options={options.sex}
 							translateOptions={true}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'sex')
 									? FIELD_VALIDATION.SUGGESTED
@@ -391,7 +391,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('bloodType')}
 							errorText={getErrorText('bloodType')}
 							options={options.bloodType}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'bloodType')
 									? FIELD_VALIDATION.SUGGESTED
@@ -448,7 +448,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							onBlur={onBlurCallback('parentTogether')}
 							options={options.parentTogether}
 							translateOptions={true}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'parentTogether')
 									? FIELD_VALIDATION.SUGGESTED
@@ -531,7 +531,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							onBlur={onBlurCallback('hasInsurance')}
 							options={options.hasInsurance}
 							translateOptions={true}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'hasInsurance')
 									? FIELD_VALIDATION.SUGGESTED
@@ -551,7 +551,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('note')}
 							errorText={getErrorText('note')}
 							onBlur={formik.handleBlur}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'note')
 									? FIELD_VALIDATION.SUGGESTED
@@ -573,7 +573,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 						<Button
 							type="submit"
 							variant="contained"
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							dataCy="patient-data-submit-button"
 						>
 							{submitButtonLabel}
@@ -583,7 +583,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 						<Button
 							type="reset"
 							variant="text"
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							onClick={() => setOpenResetConfirmation(true)}
 							dataCy="patient-data-cancel-button"
 						>
