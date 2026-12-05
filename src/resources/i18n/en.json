@@ -166,6 +166,14 @@
 		"emptylayout": "No displayed widget. Start by adding widgets"
 	},
 	"patient": {
+		"anonymize": {
+			"button": "Anonymize",
+			"title": "Anonymize patient",
+			"info": "This will irreversibly anonymize the personal data of this patient, also in the bills, the laboratory exams and the SMS reminders. The clinical records are kept and this action cannot be undone. The notes are not changed: review them by hand. Proceed?",
+			"anonymized": "Anonymized",
+			"done": "The patient has been anonymized.",
+			"patient": "Patient"
+		},
 		"address": "Address",
 		"administrativeissues": "Administrative issues to be solved before providing further services",
 		"birthdate": "Birth Date",
@@ -429,6 +437,7 @@
 		"telemetry": "Telemetry",
 		"users": "Users & Groups",
 		"types": "Manage Types",
+		"patientdata": "Patient Data",
 		"hospitalInfo": "Hospital Info",
 		"hospital": "Hospital"
 	},

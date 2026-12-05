@@ -36,6 +36,7 @@ export const patients = [
 			}
 		},
 	},
+	http.delete('/patients/{code}/personal-data', () => jsonResponse(true)),
 	http.put('/patients/{code}', (req) => {
 		const code = lastPathSegment(req.url);
 		switch (code) {

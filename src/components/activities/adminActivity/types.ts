@@ -11,4 +11,5 @@ export type IAdminSection =
 	| 'telemetry'
 	| 'users'
 	| 'types'
+	| 'patientdata'
 	| 'hospitalInfo';
