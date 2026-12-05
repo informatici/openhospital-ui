@@ -51,9 +51,19 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
 
     steps:
       - uses: actions/checkout@v7
+      - name: Selecting specs...
+        id: specs
+        run: |
+          specs=$(find cypress/integrations -name '*.cy.ts' | sort)
+          total=$(echo "$specs" | wc -l)
+          echo "list=$(echo "$specs" | awk -v k=${{ matrix.shard }} -v n=4 -v t=$total 'NR > int(k * t / n) && NR <= int((k + 1) * t / n)' | paste -sd, -)" >> "$GITHUB_OUTPUT"
       # https://github.com/cypress-io/github-action
       - name: Cypress run
         uses: cypress-io/github-action@v7
@@ -61,3 +71,4 @@ jobs:
           record: false
           start: npm run start:ci
           wait-on: "http://localhost:5173"
+          spec: ${{ steps.specs.outputs.list }}
