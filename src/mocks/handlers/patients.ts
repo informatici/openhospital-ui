@@ -44,6 +44,9 @@ export const patients = [
 				return response(200).json({ ...patientDTO, code: +code });
 		}
 	}),
+	http.delete('/patients/{code}/personal-data', async ({ response }) =>
+		response(200).json(true),
+	),
 	http.put('/patients/{code}', async ({ params, response }) => {
 		const code = params.code;
 		switch (code) {
