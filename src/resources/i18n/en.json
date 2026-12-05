@@ -46,8 +46,8 @@
 		"updatedSuccessMessage": "User has been updated successfully!",
 		"validateUserNeedsGroup": "Each user should belong to a group",
 		"validatePasswordNeeded": "No password provided.",
-		"validatePasswordTooShort": "Password is too short - should be 5 chars minimum.",
-		"validatePasswordTooWeak": "Please create a stronger password: 1 upper case letter, 1 lower case letter, 1 numeric digit",
+		"validatePasswordTooShort": "Password is too short.",
+		"validatePasswordTooWeak": "Please create a stronger password.",
 		"validateGroupCode": "Invalid group code",
 		"validatePasswordMustMatch": "Passwords must match",
 		"validateUserName": "You need to specify a user name",
@@ -90,6 +90,19 @@
 		"email": "Email Address",
 		"takemeback": "Take me back to login",
 		"tryanotherusername": "Try another Username"
+	},
+	"changepassword": {
+		"title": "Change your password",
+		"description": "You must change your password before you can continue.",
+		"expired": "Your password has expired after {{days}} days. Please choose a new password to continue.",
+		"adminreset": "Your password was assigned or reset by an administrator. Please choose a new password to continue.",
+		"newpassword": "New password",
+		"repeatpassword": "Repeat new password",
+		"submit": "Change password",
+		"success": "Your password has been changed.",
+		"passwordsdonotmatch": "The passwords do not match",
+		"passwordtooshort": "Password too short",
+		"passwordnotstrong": "Use letter, number, symbol"
 	},
 	"dashboard": {
 		"welcomename": "Welcome",
@@ -159,6 +172,7 @@
 			"info": "This will irreversibly anonymize the personal data of this patient. The clinical records are kept and this action cannot be undone. Proceed?"
 		},
 		"address": "Address",
+		"administrativeissues": "Administrative issues to be solved before providing further services",
 		"birthdate": "Birth Date",
 		"bloodtype": "Blood type",
 		"city": "City",
@@ -672,6 +686,7 @@
 		"details": "Details",
 		"code": "Code",
 		"patient": "Patient",
+		"patientname": "Patient Name",
 		"years": "Year(s) old",
 		"inpatient": "Inpatient",
 		"outpatient": "Outpatient",

@@ -18,6 +18,11 @@ export const mainSlice = createSlice({
 		) => {
 			state.authentication = ApiResponse.value(payload);
 		},
+		clearMustChangePassword: (state) => {
+			if (state.authentication.data) {
+				state.authentication.data.mustChangePassword = false;
+			}
+		},
 		setLogoutReset: (state) => {
 			state.logout = initial.logout;
 		},
@@ -79,12 +84,23 @@ export const mainSlice = createSlice({
 			})
 			.addCase(thunks.getUserSettings.rejected, (state, action) => {
 				state.settings = ApiResponse.error(action.payload);
+			})
+			// Get password policy
+			.addCase(thunks.getPasswordPolicy.pending, (state) => {
+				state.passwordPolicy = ApiResponse.loading();
+			})
+			.addCase(thunks.getPasswordPolicy.fulfilled, (state, action) => {
+				state.passwordPolicy = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.getPasswordPolicy.rejected, (state, action) => {
+				state.passwordPolicy = ApiResponse.error(action.payload);
 			}),
 });
 
 export const {
 	resetForgotPassword,
 	setAuthenticationSuccess,
+	clearMustChangePassword,
 	setLogoutLoading,
 	setLogoutSuccess,
 	setLogoutFailed,

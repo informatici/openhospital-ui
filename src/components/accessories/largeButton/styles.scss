@@ -1,4 +1,4 @@
-@import "../../../styles/variables";
+@use "../../../styles/variables" as *;
 
 .largeButton {
   background-color: $c-white !important;
@@ -6,6 +6,7 @@
   position: relative;
   height: 140px;
   width: 300px;
+  max-width: 100%;
   border-radius: 10px !important;
 
   .largeButton__inner {

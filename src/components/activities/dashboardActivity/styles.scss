@@ -1,13 +1,13 @@
-@import "../../../styles/variables";
-@import "../../../../node_modules/susy/sass/susy";
+@use "../../../styles/variables" as *;
+@use "susy/sass/susy" as *;
 
 .dashboard {
   display: flex;
   flex-direction: column;
   margin: 0px;
-  height: calc(100vh - 120px);
+  min-height: calc(100vh - 120px);
   @include susy-media($smartphone){
-    height: 100%;
+    min-height: 100%;
   }
   .dashboard__background {
     flex: 1;
