@@ -42,6 +42,7 @@ const PatientPicker: FC<IProps> = ({
 	isValid,
 	errorText,
 	onBlur,
+	onChange,
 	label,
 	initialValue,
 	enableFocus = true,
@@ -120,6 +121,7 @@ const PatientPicker: FC<IProps> = ({
 
 	const handleClick = (patient: PatientDTO) => {
 		setValue(patient);
+		onChange?.(patient);
 		setHasFocus(true);
 		handleClose();
 	};
@@ -221,6 +223,7 @@ const PatientPicker: FC<IProps> = ({
 										onMouseDown={(event: any) => {
 											event.stopPropagation();
 											setValue({} as any);
+											onChange?.(undefined);
 										}}
 										aria-label="close"
 									>

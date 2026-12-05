@@ -12,7 +12,6 @@ describe('Patient Data Activity specs', () => {
 		cy.byId('patient_search').trigger('mousedown');
 		cy.get('.patientSearchForm').submit();
 		cy.dataCy('patient-search-item').first().click();
-		cy.byId('patient_search').blur();
 		cy.dataCy('patient-data').find('[data-cy="patient-search-item"]');
 	});
 

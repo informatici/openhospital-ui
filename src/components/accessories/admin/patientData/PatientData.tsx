@@ -52,11 +52,9 @@ const PatientDataContent = () => {
 					isValid={false}
 					errorText=""
 					enableFocus={false}
-					onBlur={(_e, value) => {
-						if (value?.code === patient?.code) {
-							return;
-						}
-						setPatient(value?.code ? value : undefined);
+					onBlur={() => undefined}
+					onChange={(value) => {
+						setPatient(value);
 						setAnonymized(false);
 						setError(undefined);
 					}}
