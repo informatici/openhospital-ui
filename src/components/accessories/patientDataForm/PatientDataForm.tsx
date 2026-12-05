@@ -51,7 +51,6 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 	shouldResetForm,
 	resetFormCallback,
 	mode = 'create',
-	anonymized = false,
 }) => {
 	const { t } = useTranslation();
 	const dispatch = useAppDispatch();
@@ -221,7 +220,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 		<div data-cy="patient-data-form" className="patientDataForm">
 			<div className="patientDataForm__profilePictureContainer">
 				<ProfilePicture
-					isEditable={!isLoading && !anonymized}
+					isEditable={!isLoading}
 					preLoadedPicture={profilePicture}
 					onChange={onProfilePictureChange}
 					shouldReset={shouldResetForm}
@@ -238,7 +237,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('firstName')}
 							errorText={getErrorText('firstName')}
 							onBlur={formik.handleBlur}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'firstName')
 									? FIELD_VALIDATION.SUGGESTED
@@ -255,7 +254,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('secondName')}
 							errorText={getErrorText('secondName')}
 							onBlur={formik.handleBlur}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'secondName')
 									? FIELD_VALIDATION.SUGGESTED
@@ -273,7 +272,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('taxCode')}
 							errorText={getErrorText('taxCode')}
 							onBlur={formik.handleBlur}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'taxCode')
 									? FIELD_VALIDATION.SUGGESTED
@@ -317,7 +316,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 								setAgeType(value as TAgeFieldName);
 							}}
 							options={ageTypeOptions}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={FIELD_VALIDATION.SUGGESTED}
 						/>
 					</div>
@@ -332,7 +331,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 								onBlur={onBlurCallback('agetype')}
 								options={ageRangeOptions ?? []}
 								translateOptions={true}
-								disabled={isLoading || anonymized}
+								disabled={isLoading}
 								required={
 									isFieldSuggested(formCustomization, 'agetype')
 										? FIELD_VALIDATION.SUGGESTED
@@ -350,7 +349,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 								isValid={isValid('age')}
 								errorText={getErrorText('age')}
 								onBlur={formik.handleBlur}
-								disabled={isLoading || anonymized}
+								disabled={isLoading}
 								type="number"
 								required={
 									isFieldSuggested(formCustomization, 'age')
@@ -372,7 +371,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 								errorText={getErrorText('birthDate')}
 								label={t('patient.birthdate')}
 								onChange={dateFieldHandleOnChange('birthDate')}
-								disabled={isLoading || anonymized}
+								disabled={isLoading}
 								required={
 									isFieldSuggested(formCustomization, 'birthDate')
 										? FIELD_VALIDATION.SUGGESTED
@@ -410,7 +409,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('motherName')}
 							errorText={getErrorText('motherName')}
 							onBlur={formik.handleBlur}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'motherName')
 									? FIELD_VALIDATION.SUGGESTED
@@ -428,7 +427,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('fatherName')}
 							errorText={getErrorText('fatherName')}
 							onBlur={formik.handleBlur}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'fatherName')
 									? FIELD_VALIDATION.SUGGESTED
@@ -467,7 +466,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							isValid={isValid('address')}
 							errorText={getErrorText('address')}
 							onBlur={formik.handleBlur}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							required={
 								isFieldSuggested(formCustomization, 'address')
 									? FIELD_VALIDATION.SUGGESTED
@@ -486,7 +485,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 							errorText={getErrorText('city')}
 							onBlur={onBlurCallback('city')}
 							options={cityOptions ?? []}
-							disabled={isLoading || anonymized}
+							disabled={isLoading}
 							freeSolo={true}
 							autoSelect={true}
 							clearOnBlur={true}
@@ -507,7 +506,7 @@ const PatientDataForm: FunctionComponent<TProps> = ({
 									errorText={getErrorText('telephone')}
 									onBlur={formik.handleBlur}
 									type="tel"
-									disabled={isLoading || anonymized}
+									disabled={isLoading}
 									required={
 										isFieldSuggested(formCustomization, 'telephone')
 											? FIELD_VALIDATION.SUGGESTED
