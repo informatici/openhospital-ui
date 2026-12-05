@@ -6093,8 +6093,7 @@ paths:
     delete:
       tags:
       - Patients
-      summary: GDPR Art. 17 — Right to erasure. Irreversibly anonymize a patient's
-        personal data.
+      summary: Irreversibly anonymize a patient's personal data.
       operationId: anonymizePatient
       parameters:
       - name: code
@@ -6496,7 +6495,7 @@ components:
           maxLength: 255
         anonymized:
           type: boolean
-          description: Whether the patient has been anonymized (GDPR right to erasure)
+          description: Whether the patient has been anonymized
           readOnly: true
         status:
           type: string
