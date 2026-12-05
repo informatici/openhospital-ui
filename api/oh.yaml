@@ -4086,6 +4086,31 @@ paths:
                   $ref: "#/components/schemas/PatientVaccineDTO"
       security:
       - bearerAuth: []
+  /patients/{code}/notes:
+    get:
+      tags:
+      - Patients
+      summary: "The notes of a patient and of its records, to review by hand before\
+        \ the anonymization."
+      operationId: getPatientNotes
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PatientNoteDTO"
+      security:
+      - bearerAuth: []
   /patients/search:
     get:
       tags:
@@ -8424,6 +8449,27 @@ components:
             $ref: "#/components/schemas/PatientDTO"
         pageInfo:
           $ref: "#/components/schemas/PageInfoDTO"
+    PatientNoteDTO:
+      type: object
+      description: A non-empty note of a patient or of one of its records
+      properties:
+        source:
+          type: string
+          description: The kind of record holding the note
+          example: admission
+        recordId:
+          type: integer
+          format: int32
+          description: The id of that record
+          example: 12
+        date:
+          type: string
+          format: date-time
+          description: The date of that record
+          example: 2020-03-19T14:58:00
+        text:
+          type: string
+          description: The note
     PageOpdDTO:
       type: object
       properties:

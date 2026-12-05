@@ -1,12 +1,17 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AdminActivityContent } from '~/components/activities/adminActivity';
 import PatientSearchItem from '~/components/activities/searchPatientActivity/PatientSearchItem';
 import { useAppDispatch } from '~/libraries/hooks/redux';
 import { withPermission } from '~/libraries/permissionUtils/withPermission';
 import warningIcon from '../../../../assets/warning-icon.png';
-import type { PatientDTO } from '../../../../generated';
-import { anonymizePatient, getPatient } from '../../../../state/patients';
+import type { PatientDTO, PatientNoteDTO } from '../../../../generated';
+import { renderDate } from '../../../../libraries/formatUtils/dataFormatting';
+import {
+	anonymizePatient,
+	getPatient,
+	getPatientNotes,
+} from '../../../../state/patients';
 import Button from '../../button/Button';
 import ConfirmationDialog from '../../confirmationDialog/ConfirmationDialog';
 import InfoBox from '../../infoBox/InfoBox';
@@ -20,6 +25,34 @@ const PatientDataContent = () => {
 	const [confirmOpen, setConfirmOpen] = useState(false);
 	const [anonymized, setAnonymized] = useState(false);
 	const [error, setError] = useState<string>();
+	const [notes, setNotes] = useState<PatientNoteDTO[]>([]);
+	// the patient whose notes are awaited: an answer for a patient no longer selected is ignored
+	const notesFor = useRef<number | undefined>(undefined);
+
+	const selectPatient = (value?: PatientDTO) => {
+		setPatient(value);
+		setAnonymized(false);
+		setError(undefined);
+		setNotes([]);
+		notesFor.current = value?.code;
+		if (value?.code === undefined) {
+			return;
+		}
+		const code = value.code;
+		// the anonymization leaves the notes as they are: list them in the confirmation to be reviewed by hand
+		dispatch(getPatientNotes({ code }))
+			.unwrap()
+			.then((loaded) => {
+				if (notesFor.current === code) {
+					setNotes(loaded);
+				}
+			})
+			.catch(() => {
+				if (notesFor.current === code) {
+					setError(t('patient.anonymize.noteserror'));
+				}
+			});
+	};
 
 	const handleAnonymize = () => {
 		const code = patient?.code;
@@ -53,11 +86,7 @@ const PatientDataContent = () => {
 					errorText=""
 					enableFocus={false}
 					onBlur={() => undefined}
-					onChange={(value) => {
-						setPatient(value);
-						setAnonymized(false);
-						setError(undefined);
-					}}
+					onChange={selectPatient}
 				/>
 				{patient && (
 					<>
@@ -87,7 +116,25 @@ const PatientDataContent = () => {
 					isOpen={confirmOpen}
 					title={t('patient.anonymize.title')}
 					icon={warningIcon}
-					info={t('patient.anonymize.info')}
+					info={
+						<>
+							{t('patient.anonymize.info')}
+							{notes.length > 0 && (
+								<div data-cy="patient-notes">
+									<p>{t('patient.anonymize.notes')}</p>
+									<ul>
+										{notes.map((note) => (
+											<li key={`${note.source}-${note.recordId}-${note.text}`}>
+												{t(`patient.anonymize.source.${note.source}`)}
+												{note.date ? ` ${renderDate(note.date)}` : ''}:{' '}
+												{note.text}
+											</li>
+										))}
+									</ul>
+								</div>
+							)}
+						</>
+					}
 					primaryButtonLabel={t('patient.anonymize.button')}
 					secondaryButtonLabel={t('common.cancel')}
 					handlePrimaryButtonClick={handleAnonymize}

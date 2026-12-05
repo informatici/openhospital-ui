@@ -18,6 +18,8 @@ describe('Patient Data Activity specs', () => {
 	it('should cancel the anonymization', () => {
 		cy.dataCy('anonymize-patient').click();
 		cy.dataCy('dialog-info').contains('irreversibly anonymize');
+		cy.dataCy('patient-notes').contains('Patient: Call the son');
+		cy.dataCy('patient-notes').contains('Admission 02/01/2024: Lives alone');
 		cy.dataCy('close-dialog').click();
 		cy.dataCy('info-box').should('not.exist');
 	});

@@ -172,7 +172,21 @@
 			"info": "This will irreversibly anonymize the personal data of this patient, also in the bills, the laboratory exams and the SMS reminders. The clinical records are kept and this action cannot be undone. The notes are not changed: review them by hand. Proceed?",
 			"anonymized": "Anonymized",
 			"done": "The patient has been anonymized.",
-			"patient": "Patient"
+			"patient": "Patient",
+			"notes": "Notes of this patient:",
+			"noteserror": "The notes of the patient could not be loaded.",
+			"source": {
+				"patient": "Patient",
+				"admission": "Admission",
+				"opd": "OPD",
+				"laboratory": "Laboratory",
+				"therapy": "Therapy",
+				"visit": "Visit",
+				"examination": "Examination",
+				"anamnesis": "Anamnesis",
+				"operation": "Operation",
+				"administrativeissue": "Administrative issue"
+			}
 		},
 		"address": "Address",
 		"administrativeissues": "Administrative issues to be solved before providing further services",

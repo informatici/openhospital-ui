@@ -5,6 +5,7 @@ import { wrapper } from '~/libraries/apiUtils/wrapper';
 import type { TValues } from '../../components/activities/searchPatientActivity/types';
 import {
 	type AnonymizePatientRequest,
+	type GetPatientNotesRequest,
 	type PatientDTO,
 	PatientsApi,
 	type UpdatePatientRequest,
@@ -86,5 +87,13 @@ export const anonymizePatient = createAsyncThunk(
 	async (payload: AnonymizePatientRequest, thunkApi) =>
 		firstValueFrom(wrapper(() => api.anonymizePatient(payload))).catch(
 			(error) => thunkApi.rejectWithValue(error.response),
+		),
+);
+
+export const getPatientNotes = createAsyncThunk(
+	'patients/getPatientNotes',
+	async (payload: GetPatientNotesRequest, thunkApi) =>
+		firstValueFrom(wrapper(() => api.getPatientNotes(payload))).catch((error) =>
+			thunkApi.rejectWithValue(error.response),
 		),
 );

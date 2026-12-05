@@ -47,6 +47,17 @@ export const patients = [
 	http.delete('/patients/{code}/personal-data', async ({ response }) =>
 		response(200).json(true),
 	),
+	http.get('/patients/{code}/notes', async ({ response }) =>
+		response(200).json([
+			{ source: 'patient', recordId: 1, text: 'Call the son' },
+			{
+				source: 'admission',
+				recordId: 7,
+				date: '2024-01-02T10:00:00',
+				text: 'Lives alone',
+			},
+		]),
+	),
 	http.put('/patients/{code}', async ({ params, response }) => {
 		const code = params.code;
 		switch (code) {
