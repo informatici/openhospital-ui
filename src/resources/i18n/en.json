@@ -169,7 +169,7 @@
 		"anonymize": {
 			"button": "Anonymize",
 			"title": "Anonymize patient",
-			"info": "This will irreversibly anonymize the personal data of this patient. The clinical records are kept and this action cannot be undone. Proceed?"
+			"info": "This will irreversibly anonymize the personal data of this patient, also in the bills, the laboratory exams and the SMS reminders. The clinical records are kept and this action cannot be undone. The notes are not changed: review them by hand. Proceed?"
 		},
 		"address": "Address",
 		"administrativeissues": "Administrative issues to be solved before providing further services",
