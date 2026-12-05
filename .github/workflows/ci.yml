@@ -63,7 +63,7 @@ jobs:
         run: |
           specs=$(find cypress/integrations -name '*.cy.ts' | sort)
           total=$(echo "$specs" | wc -l)
-          echo "list=$(echo "$specs" | awk -v k=${{ matrix.shard }} -v n=4 -v t=$total 'NR > int(k * t / n) && NR <= int((k + 1) * t / n)' | paste -sd, -)" >> "$GITHUB_OUTPUT"
+          echo "list=$(echo "$specs" | awk -v k=${{ matrix.shard }} -v n=${{ strategy.job-total }} -v t=$total 'NR > int(k * t / n) && NR <= int((k + 1) * t / n)' | paste -sd, -)" >> "$GITHUB_OUTPUT"
       # https://github.com/cypress-io/github-action
       - name: Cypress run
         uses: cypress-io/github-action@v7
