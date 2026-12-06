@@ -49,12 +49,18 @@ export const patients = [
 	),
 	http.get('/patients/{code}/notes', async ({ response }) =>
 		response(200).json([
-			{ source: 'patient', recordId: 1, text: 'Call the son' },
+			{ source: 'PATIENT', recordId: 1, text: 'Call the son' },
 			{
-				source: 'admission',
+				source: 'ADMISSION',
 				recordId: 7,
 				date: '2024-01-02T10:00:00',
 				text: 'Lives alone',
+			},
+			{
+				source: 'OPD_PRESCRIPTION',
+				recordId: 9,
+				date: '2024-01-03T09:00:00',
+				text: 'Paracetamol',
 			},
 		]),
 	),

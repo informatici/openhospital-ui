@@ -20,6 +20,9 @@ describe('Patient Data Activity specs', () => {
 		cy.dataCy('dialog-info').contains('irreversibly anonymize');
 		cy.dataCy('patient-notes').contains('Patient: Call the son');
 		cy.dataCy('patient-notes').contains('Admission 02/01/2024: Lives alone');
+		cy.dataCy('patient-notes').contains(
+			'OPD prescription 03/01/2024: Paracetamol',
+		);
 		cy.dataCy('close-dialog').click();
 		cy.dataCy('info-box').should('not.exist');
 	});

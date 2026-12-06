@@ -71,12 +71,18 @@ export const patients = [
 	// registered last so it wins over the generic GET /patients/{code} above
 	http.get('/patients/{code}/notes', () =>
 		jsonResponse([
-			{ source: 'patient', recordId: 1, text: 'Call the son' },
+			{ source: 'PATIENT', recordId: 1, text: 'Call the son' },
 			{
-				source: 'admission',
+				source: 'ADMISSION',
 				recordId: 7,
 				date: '2024-01-02T10:00:00',
 				text: 'Lives alone',
+			},
+			{
+				source: 'OPD_PRESCRIPTION',
+				recordId: 9,
+				date: '2024-01-03T09:00:00',
+				text: 'Paracetamol',
 			},
 		]),
 	),

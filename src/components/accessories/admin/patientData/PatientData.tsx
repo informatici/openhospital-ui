@@ -5,7 +5,11 @@ import PatientSearchItem from '~/components/activities/searchPatientActivity/Pat
 import { useAppDispatch } from '~/libraries/hooks/redux';
 import { withPermission } from '~/libraries/permissionUtils/withPermission';
 import warningIcon from '../../../../assets/warning-icon.png';
-import type { PatientDTO, PatientNoteDTO } from '../../../../generated';
+import {
+	type PatientDTO,
+	type PatientNoteDTO,
+	PatientNoteDTOSourceEnum,
+} from '../../../../generated';
 import { renderDate } from '../../../../libraries/formatUtils/dataFormatting';
 import {
 	anonymizePatient,
@@ -17,6 +21,24 @@ import ConfirmationDialog from '../../confirmationDialog/ConfirmationDialog';
 import InfoBox from '../../infoBox/InfoBox';
 import PatientPicker from '../../patientPicker/PatientPicker';
 import classes from './PatientData.module.scss';
+
+// one label for each source published by the API: a new source does not compile until it has its label
+const NOTE_SOURCE_LABELS: Record<PatientNoteDTOSourceEnum, string> = {
+	[PatientNoteDTOSourceEnum.Patient]: 'patient.anonymize.source.patient',
+	[PatientNoteDTOSourceEnum.Admission]: 'patient.anonymize.source.admission',
+	[PatientNoteDTOSourceEnum.Opd]: 'patient.anonymize.source.opd',
+	[PatientNoteDTOSourceEnum.OpdPrescription]:
+		'patient.anonymize.source.opdprescription',
+	[PatientNoteDTOSourceEnum.Laboratory]: 'patient.anonymize.source.laboratory',
+	[PatientNoteDTOSourceEnum.Therapy]: 'patient.anonymize.source.therapy',
+	[PatientNoteDTOSourceEnum.Visit]: 'patient.anonymize.source.visit',
+	[PatientNoteDTOSourceEnum.Examination]:
+		'patient.anonymize.source.examination',
+	[PatientNoteDTOSourceEnum.Anamnesis]: 'patient.anonymize.source.anamnesis',
+	[PatientNoteDTOSourceEnum.Operation]: 'patient.anonymize.source.operation',
+	[PatientNoteDTOSourceEnum.AdministrativeIssue]:
+		'patient.anonymize.source.administrativeissue',
+};
 
 const PatientDataContent = () => {
 	const { t } = useTranslation();
@@ -125,7 +147,7 @@ const PatientDataContent = () => {
 									<ul>
 										{notes.map((note) => (
 											<li key={`${note.source}-${note.recordId}-${note.text}`}>
-												{t(`patient.anonymize.source.${note.source}`)}
+												{note.source && t(NOTE_SOURCE_LABELS[note.source])}
 												{note.date ? ` ${renderDate(note.date)}` : ''}:{' '}
 												{note.text}
 											</li>

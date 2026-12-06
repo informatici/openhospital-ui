@@ -8455,8 +8455,20 @@ components:
       properties:
         source:
           type: string
-          description: The kind of record holding the note
-          example: admission
+          description: Where the note is
+          enum:
+          - PATIENT
+          - ADMISSION
+          - OPD
+          - OPD_PRESCRIPTION
+          - LABORATORY
+          - THERAPY
+          - VISIT
+          - EXAMINATION
+          - ANAMNESIS
+          - OPERATION
+          - ADMINISTRATIVE_ISSUE
+          example: ADMISSION
         recordId:
           type: integer
           format: int32
