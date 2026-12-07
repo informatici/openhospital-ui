@@ -32,6 +32,23 @@ describe('Reports activity', () => {
 			.and('contain', 'Additional report 1');
 	});
 
+	it('filters reports with a debounced autocomplete search', () => {
+		cy.clock();
+		cy.dataCy('reports-search').find('input').type('Patients by period');
+
+		cy.dataCy('reports-table').find('tbody tr').should('have.length', 10);
+		cy.tick(300);
+
+		cy.dataCy('reports-table')
+			.find('tbody tr')
+			.should('have.length', 1)
+			.and('contain', 'Patients by period');
+
+		cy.dataCy('reports-search').find('input').clear();
+		cy.tick(300);
+		cy.dataCy('reports-table').find('tbody tr').should('have.length', 10);
+	});
+
 	it('allows launching reports with other user input parameters', () => {
 		cy.intercept('POST', '**/reports/statistics*').as('launchStatistic');
 

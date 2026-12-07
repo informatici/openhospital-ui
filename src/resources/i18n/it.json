@@ -494,6 +494,8 @@
 		"diseasesList": "Elenco delle malattie",
 		"statisticsTitle": "Rapporti statistici",
 		"noReports": "Nessun rapporto statistico disponibile.",
+		"search": "Cerca un rapporto",
+		"noSearchResults": "Nessun rapporto corrisponde alla ricerca.",
 		"download": "Scarica",
 		"columns": {
 			"name": "Rapporto",

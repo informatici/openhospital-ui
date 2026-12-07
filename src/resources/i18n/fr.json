@@ -494,6 +494,8 @@
 		"diseasesList": "Liste des maladies",
 		"statisticsTitle": "Rapports statistiques",
 		"noReports": "Aucun rapport statistique disponible.",
+		"search": "Rechercher un rapport",
+		"noSearchResults": "Aucun rapport ne correspond à votre recherche.",
 		"download": "Télécharger",
 		"columns": {
 			"name": "Rapport",

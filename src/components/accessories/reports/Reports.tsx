@@ -1,6 +1,7 @@
 import { Download } from '@mui/icons-material';
 import {
 	Alert,
+	Autocomplete,
 	Box,
 	Button,
 	CircularProgress,
@@ -26,6 +27,7 @@ import {
 	getReports,
 	launchStatisticReport,
 } from '~/state/reports';
+import { debounce } from 'lodash';
 import './styles.scss';
 
 type ParameterName = 'dateFrom' | 'dateTo' | 'month' | 'year';
@@ -63,10 +65,23 @@ export const Reports: FC = () => {
 	const [parameters, setParameters] = useState<ReportParameters>({});
 	const [format, setFormat] = useState<ReportFormat>('pdf');
 	const [downloadError, setDownloadError] = useState<string>();
+	const [searchInput, setSearchInput] = useState('');
+	const [reportSearch, setReportSearch] = useState('');
+	const updateReportSearch = useMemo(
+		() => debounce((value: string) => setReportSearch(value), 300),
+		[],
+	);
 
 	useEffect(() => {
 		dispatch(getReports());
 	}, [dispatch]);
+
+	useEffect(
+		() => () => {
+			updateReportSearch.cancel();
+		},
+		[updateReportSearch],
+	);
 
 	const selectedParameters = useMemo(
 		() => (selectedReport ? parameterNames(selectedReport) : new Set<string>()),
@@ -151,6 +166,7 @@ export const Reports: FC = () => {
 	const reportRows = reports.map((report, index) => ({
 		reportKey: `${report.folder ?? ''}-${report.fileName ?? index}-${index}`,
 		name: report.title ?? report.fileName ?? '',
+		searchText: `${report.title ?? ''} ${report.fileName ?? ''}`.toLowerCase(),
 		actions: (
 			<Button
 				variant="contained"
@@ -168,6 +184,13 @@ export const Reports: FC = () => {
 			</Button>
 		),
 	}));
+	const searchTerm = reportSearch.trim().toLowerCase();
+	const filteredReportRows = reportRows.filter((report) =>
+		report.searchText.includes(searchTerm),
+	);
+	const reportSearchOptions = [
+		...new Set(reportRows.map((report) => report.name).filter(Boolean)),
+	];
 
 	return (
 		<section className="reports" data-cy="reports-list">
@@ -216,21 +239,49 @@ export const Reports: FC = () => {
 			) : reports.length === 0 ? (
 				<p data-cy="reports-empty">{t('reports.noReports')}</p>
 			) : (
-				<div data-cy="reports-table">
-					<Table
-						rowData={reportRows}
-						tableHeader={['name', 'actions']}
-						labelData={{
-							name: t('reports.columns.name'),
-							actions: t('reports.columns.actions'),
+				<>
+					<Autocomplete
+						open={false}
+						className="reports__search"
+						data-cy="reports-search"
+						freeSolo
+						options={reportSearchOptions}
+						inputValue={searchInput}
+						onInputChange={(_event, value) => {
+							setSearchInput(value);
+							updateReportSearch(value);
 						}}
-						columnsOrder={['name']}
-						initialOrderBy="name"
-						rowsPerPage={10}
-						rowKey="reportKey"
-						showEmptyCell={false}
+						renderInput={(params) => (
+							<TextField
+								{...params}
+								label={t('reports.search')}
+								size="small"
+							/>
+						)}
 					/>
-				</div>
+					{filteredReportRows.length === 0 ? (
+						<p data-cy="reports-no-search-results">
+							{t('reports.noSearchResults')}
+						</p>
+					) : (
+						<div data-cy="reports-table">
+							<Table
+								key={searchTerm}
+								rowData={filteredReportRows}
+								tableHeader={['name', 'actions']}
+								labelData={{
+									name: t('reports.columns.name'),
+									actions: t('reports.columns.actions'),
+								}}
+								columnsOrder={['name']}
+								initialOrderBy="name"
+								rowsPerPage={10}
+								rowKey="reportKey"
+								showEmptyCell={false}
+							/>
+						</div>
+					)}
+				</>
 			)}
 
 			<Dialog

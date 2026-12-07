@@ -494,6 +494,8 @@
 		"diseasesList": "Diseases list",
 		"statisticsTitle": "Statistical reports",
 		"noReports": "No statistical reports are available.",
+		"search": "Search reports",
+		"noSearchResults": "No reports match your search.",
 		"download": "Download",
 		"columns": {
 			"name": "Report",
