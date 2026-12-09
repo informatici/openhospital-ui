@@ -6430,11 +6430,11 @@ components:
           example: 0
         opd:
           type: boolean
-        pharmacy:
+        female:
           type: boolean
         male:
           type: boolean
-        female:
+        pharmacy:
           type: boolean
       required:
       - beds
@@ -6924,6 +6924,8 @@ components:
           - gui
           - application
           - integration
+          - external
+          - advanced
           example: application
         type:
           type: string

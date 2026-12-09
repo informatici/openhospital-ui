@@ -102,4 +102,14 @@ export const settings: SettingDTO[] = [
     description: "Enable extended patient form",
     needRestart: true,
   },
+  {
+    id: 11,
+    code: "MODE",
+    category: SettingDTOCategoryEnum.External,
+    type: SettingDTOTypeEnum.Text,
+    defaultValue: "OH_MODE",
+    value: "OH_MODE",
+    description: "OH Launch Mode",
+    needRestart: true,
+  },
 ];

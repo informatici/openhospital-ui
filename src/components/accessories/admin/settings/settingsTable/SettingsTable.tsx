@@ -17,7 +17,6 @@ type IOwnProps = {
 const SettingsTable: FC<IOwnProps> = ({
   items,
   onEdit,
-  categories,
   category,
   onResetAll,
 }) => {

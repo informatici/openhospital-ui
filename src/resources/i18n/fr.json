@@ -1270,7 +1270,9 @@
 		"accounting": "Comptabilité",
 		"imaging": "Imagerie",
 		"reports": "Rapports",
-		"integration": "Intégration"
+		"integration": "Intégration",
+		"external": "Externe",
+		"advanced": "Avancé"
 		}
 	}
 }
