@@ -514,6 +514,32 @@ paths:
                 $ref: "#/components/schemas/SupplierDTO"
       security:
       - bearerAuth: []
+  /settings/{code}:
+    put:
+      tags:
+      - Settings
+      operationId: updateSetting
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSettingDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SettingDTO"
+      security:
+      - bearerAuth: []
   /pricesothers/{id}:
     put:
       tags:
@@ -1558,6 +1584,26 @@ paths:
                 $ref: "#/components/schemas/PatientExaminationDTO"
       security:
       - bearerAuth: []
+    delete:
+      tags:
+      - Examinations
+      operationId: deletePatientExamination
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
   /diseasetypes:
     get:
       tags:
@@ -2492,6 +2538,20 @@ paths:
               items:
                 $ref: "#/components/schemas/SmsDTO"
         required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
+  /settings/reset:
+    post:
+      tags:
+      - Settings
+      operationId: resetAllSettings
       responses:
         "200":
           description: OK
@@ -3805,6 +3865,79 @@ paths:
             application/json:
               schema:
                 type: boolean
+      security:
+      - bearerAuth: []
+  /settings:
+    get:
+      tags:
+      - Settings
+      operationId: getAllSettings
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SettingDTO"
+      security:
+      - bearerAuth: []
+  /settings/{id}:
+    get:
+      tags:
+      - Settings
+      operationId: getSettingById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SettingDTO"
+      security:
+      - bearerAuth: []
+  /settings/code/{code}:
+    get:
+      tags:
+      - Settings
+      operationId: getSettingByCode
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SettingDTO"
+      security:
+      - bearerAuth: []
+  /reports:
+    get:
+      tags:
+      - Reports
+      operationId: getReportsList
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReportLauncherDTO"
       security:
       - bearerAuth: []
   /reports/exams-list:
@@ -6295,13 +6428,13 @@ components:
           format: int32
           description: lock
           example: 0
-        female:
-          type: boolean
-        male:
-          type: boolean
         opd:
           type: boolean
         pharmacy:
+          type: boolean
+        male:
+          type: boolean
+        female:
           type: boolean
       required:
       - beds
@@ -6756,6 +6889,77 @@ components:
       required:
       - supId
       - supName
+    UpdateSettingDTO:
+      type: object
+      properties:
+        value:
+          type: string
+          description: The value of the setting
+          example: "FALSE"
+    SettingDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Setting ID
+          example: 1
+        code:
+          type: string
+          description: Setting code
+          example: AUTOMATICLOT_IN
+          maxLength: 50
+          minLength: 1
+        category:
+          type: string
+          description: Setting category
+          enum:
+          - general
+          - telemetry
+          - security
+          - imaging
+          - accounting
+          - reports
+          - pharmacy
+          - gui
+          - application
+          - integration
+          example: application
+        type:
+          type: string
+          description: value type
+          enum:
+          - bool
+          - number
+          - text
+          - select
+          example: bool
+        valueOptions:
+          type: string
+          description: Comma-separated list of possible values
+          maxLength: 500
+        defaultValue:
+          type: string
+          description: Default value
+          example: "TRUE"
+          minLength: 1
+        value:
+          type: string
+          description: The value of the setting
+          example: "FALSE"
+        description:
+          type: string
+          description: Description
+          maxLength: 500
+        needRestart:
+          type: boolean
+          description: Whether the app needs restart after the setting has been modified
+          example: true
+      required:
+      - category
+      - id
+      - needRestart
+      - type
     PricesOthersDTO:
       type: object
       description: Class representing a price others
@@ -7127,12 +7331,10 @@ components:
           example: O
         amount:
           type: number
-          format: double
           description: Bill Amount
           example: 1000
         balance:
           type: number
-          format: double
           description: Bill balance
           example: 1500
         user:
@@ -7486,18 +7688,18 @@ components:
           description: The number of pieces per packet
           example: 100
         inqty:
-          type: number
-          format: double
+          type: integer
+          format: int32
           description: The input quantity of the medical
           example: 340
         outqty:
-          type: number
-          format: double
+          type: integer
+          format: int32
           description: The out quantity of the medical
           example: 8
         minqty:
-          type: number
-          format: double
+          type: integer
+          format: int32
           description: The min quantity of the medical
           example: 15
         lock:
@@ -7846,7 +8048,6 @@ components:
           example: Acetone 99 % 1ltr
         itemAmount:
           type: number
-          format: double
           description: Item amount
           example: 1000
         itemQuantity:
@@ -7893,7 +8094,6 @@ components:
           example: 2020-03-19T14:58:00.000Z
         amount:
           type: number
-          format: double
           description: The payment amount
           example: 500
         user:
@@ -8132,7 +8332,7 @@ components:
         date:
           type: string
           description: The movement date
-          example: 2020-06-24
+          example: 2020-06-24T10:00:00
         quantity:
           type: integer
           format: int32
@@ -8216,9 +8416,9 @@ components:
           description: The ward
         date:
           type: string
-          format: LocalDate
+          format: LocalDateTime
           description: The movement ward's date
-          example: 2020-06-07
+          example: 2020-06-07T10:00:00
         patient:
           $ref: "#/components/schemas/PatientDTO"
           description: The patient in case the movement is associated to a patient
@@ -8242,7 +8442,6 @@ components:
           description: The medical concerned by the movement
         quantity:
           type: number
-          format: double
           description: The quantity of the medical concerned by the movement
           example: 145
         units:
@@ -8300,14 +8499,17 @@ components:
           example: admin
         mustChangePassword:
           type: boolean
-          description: Whether the user must change the password before using the application
+          description: Whether the user must change the password before using the
+            application
         passwordExpired:
           type: boolean
-          description: Whether the password change is required because the password lease has expired
+          description: Whether the password change is required because the password
+            lease has expired
         passwordLeaseDays:
           type: integer
           format: int32
-          description: The configured password lease in days when the policy is active, null otherwise
+          description: "The configured password lease in days, when the lease policy\
+            \ is active"
           example: 90
     LoginRequest:
       type: object
@@ -8323,6 +8525,33 @@ components:
       required:
       - password
       - username
+    ReportLauncherDTO:
+      type: object
+      properties:
+        folder:
+          type: string
+          description: Folder holding the compiled report
+          example: rpt_stat
+          readOnly: true
+        fileName:
+          type: string
+          description: Name of the report file (without extension)
+          example: POI_ByAgeBySex
+          readOnly: true
+        title:
+          type: string
+          description: Localized title of the report
+          example: Patients by age and sex
+          readOnly: true
+        userInputParameters:
+          type: array
+          description: Names of the parameters the user is expected to provide
+          example:
+          - month
+          - year
+          items:
+            type: string
+          readOnly: true
     PriceDTO:
       type: object
       description: Class representing a prices
@@ -8346,7 +8575,6 @@ components:
           maxLength: 100
         price:
           type: number
-          format: double
           description: Price
           example: 1500
         lock:
@@ -8415,13 +8643,12 @@ components:
           description: The medical ward's id
           example: 1
         in_quantity:
-          type: number
-          format: float
+          type: integer
+          format: int32
           description: The in-quantity
           example: 150
         out_quantity:
           type: number
-          format: float
           description: The out-quantity
           example: 89
         lock:

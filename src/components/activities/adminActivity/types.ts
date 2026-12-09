@@ -9,6 +9,7 @@ export type IAdminSection =
 	| 'prices'
 	| 'suppliers'
 	| 'telemetry'
+	| 'settings'
 	| 'users'
 	| 'types'
 	| 'hospitalInfo';

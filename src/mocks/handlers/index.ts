@@ -34,6 +34,7 @@ import { vaccines } from './vaccines';
 import { vaccineTypes } from './vaccineTypes';
 import { visits } from './visits';
 import { wardsHandlers } from './wards';
+import { settingsHandlers } from './adminSettings';
 
 export const handlers: Parameters<typeof setupWorker> = [
 	...hospitals,
@@ -71,4 +72,5 @@ export const handlers: Parameters<typeof setupWorker> = [
 	...vaccineTypes,
 	...visits,
 	...wardsHandlers,
+	...settingsHandlers,
 ];

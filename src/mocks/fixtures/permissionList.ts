@@ -166,4 +166,6 @@ export const permissionList: string[] = [
 	'patients.access',
 	'visit.access',
 	'admin.access',
+	'settings.update',
+	'settings.read',
 ];
