@@ -1,6 +1,6 @@
 import { CustomDialog } from "~/components/accessories/customDialog/CustomDialog";
 import { SettingDTO } from "~/generated";
-import React, { FC } from "react";
+import { FC } from "react";
 import { useTranslation } from "react-i18next";
 import EditSettingForm from "./EditSettingForm";
 

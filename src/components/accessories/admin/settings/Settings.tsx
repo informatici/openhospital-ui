@@ -32,7 +32,7 @@ export const Settings = () => {
     dispatch(getAllSettings());
   }, [dispatch]);
 
-  const handleTabChange = (event: React.SyntheticEvent, newValue: string) => {
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: string) => {
     setCurrentTab(newValue);
   };
 
@@ -91,65 +91,78 @@ export const Settings = () => {
 
   return (
     <AdminActivityContent title={t("nav.settings")}>
-      
-        {settingsState.hasSucceeded && (
-          <div className={classes.settings} data-cy="settings-table">
-              <Tabs
-                value={currentTab}
-                onChange={handleTabChange}
-                aria-label="settings"
-                variant="scrollable"
-                scrollButtons="auto"
-              >
-                {Object.keys(settingsByCategories).map((tab) => (
-                  <Tab
-                    label={t(`settings.categories.${tab}`)}
-                    key={tab}
-                    value={tab}
-                  />
-                ))}
-              </Tabs>
-
+      {settingsState.isLoading && (
+        <CircularProgress style={{ marginLeft: "50%", position: "relative" }} />
+      )}
+      {settingsState.error && (
+        <InfoBox type="error" message={settingsState.error?.message} />
+      )}
+      {resetAllState.hasFailed && (
+        <div className="info-box-container">
+          <InfoBox
+            type="error"
+            message={resetAllState.error?.message ?? t("common.somethingwrong")}
+          />
+        </div>
+      )}
+      {settingsState.hasSucceeded && (
+        <div className={classes.settings} data-cy="settings-table">
+          <Tabs
+            value={currentTab}
+            onChange={handleTabChange}
+            aria-label="settings"
+            variant="scrollable"
+            scrollButtons="auto"
+          >
             {Object.keys(settingsByCategories).map((tab) => (
-              <TabContent
-                current={currentTab}
-                tab={tab}
+              <Tab
+                label={t(`settings.categories.${tab}`)}
                 key={tab}
-                items={settingsByCategories[tab]}
+                value={tab}
               />
             ))}
+          </Tabs>
 
-            {setting && (
-              <EditSetting
-                onClose={handleCloseEditDialog}
-                onSucceed={handleEditSucceed}
-                open={editDialogOpen}
-                setting={setting}
-              />
-            )}
-
-            <ConfirmationDialog
-              isOpen={resetDialogOpen}
-              title={t("settings.resetAllSettings")}
-              info={t("settings.confirmresetall")}
-              icon={warningIcon}
-              primaryButtonLabel={t("common.ok")}
-              secondaryButtonLabel={t("common.discard")}
-              handlePrimaryButtonClick={handleResetAll}
-              handleSecondaryButtonClick={() => setResetDialogOpen(false)}
+          {Object.keys(settingsByCategories).map((tab) => (
+            <TabContent
+              current={currentTab}
+              tab={tab}
+              key={tab}
+              items={settingsByCategories[tab]}
             />
+          ))}
 
-            <ConfirmationDialog
-              isOpen={resetAllState.hasSucceeded}
-              title={t("settings.reset")}
-              icon={checkIcon}
-              info={t("settings.successfullyReset")}
-              primaryButtonLabel={t("common.ok")}
-              handlePrimaryButtonClick={handleResetSucceed}
-              handleSecondaryButtonClick={() => ({})}
+          {setting && (
+            <EditSetting
+              onClose={handleCloseEditDialog}
+              onSucceed={handleEditSucceed}
+              open={editDialogOpen}
+              setting={setting}
             />
-          </div>
-        )}
+          )}
+
+          <ConfirmationDialog
+            isOpen={resetDialogOpen}
+            title={t("settings.resetAllSettings")}
+            info={t("settings.confirmresetall")}
+            icon={warningIcon}
+            primaryButtonLabel={t("common.ok")}
+            secondaryButtonLabel={t("common.discard")}
+            handlePrimaryButtonClick={handleResetAll}
+            handleSecondaryButtonClick={() => setResetDialogOpen(false)}
+          />
+
+          <ConfirmationDialog
+            isOpen={resetAllState.hasSucceeded}
+            title={t("settings.reset")}
+            icon={checkIcon}
+            info={t("settings.successfullyReset")}
+            primaryButtonLabel={t("common.ok")}
+            handlePrimaryButtonClick={handleResetSucceed}
+            handleSecondaryButtonClick={() => ({})}
+          />
+        </div>
+      )}
     </AdminActivityContent>
   );
 };

@@ -6,7 +6,7 @@ import TextField from "~/components/accessories/textField/TextField";
 import { useFormik } from "formik";
 import { SettingDTO, SettingDTOTypeEnum } from "~/generated";
 import { useAppDispatch, useAppSelector } from "~/libraries/hooks/redux";
-import React, { FC, useEffect } from "react";
+import { FC, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { updateSetting, updateSettingReset } from "~/state/settings";
 import { object, string } from "yup";
