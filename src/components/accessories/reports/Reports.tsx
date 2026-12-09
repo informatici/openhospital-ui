@@ -252,11 +252,7 @@ export const Reports: FC = () => {
 							updateReportSearch(value);
 						}}
 						renderInput={(params) => (
-							<TextField
-								{...params}
-								label={t('reports.search')}
-								size="small"
-							/>
+							<TextField {...params} label={t('reports.search')} size="small" />
 						)}
 					/>
 					{filteredReportRows.length === 0 ? (

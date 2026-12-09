@@ -512,8 +512,7 @@
 		"errors": {
 			"load": "Impossibile caricare i rapporti.",
 			"download": "Impossibile scaricare il rapporto.",
-			"invalidDateRange": "La date di fine deve essere identica o successiva alla date di inizio.",
-			"unsupportedParameters": "Questo rapporto utilizza parametri non supportati: {{parameters}}."
+			"invalidDateRange": "La date di fine deve essere identica o successiva alla date di inizio."
 		}
 	},
 	"common": {

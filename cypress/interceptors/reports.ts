@@ -3,8 +3,8 @@ import { http, jsonResponse } from '../utils';
 
 const pdfResponse = {
 	statusCode: 200,
-	headers: { 'content-type': 'application/json' },
-	body: JSON.stringify('JVBERi0xLjQK'),
+	headers: { 'content-type': 'application/pdf' },
+	body: '%PDF-1.4',
 };
 
 export const reports = [

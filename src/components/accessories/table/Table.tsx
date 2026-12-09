@@ -290,6 +290,9 @@ const Table: FunctionComponent<IProps> = ({
 			onDelete ||
 			onPrint ||
 			onView ||
+			onPay ||
+			onClose ||
+			onAdd ||
 			onCancel ||
 			onRestore ||
 			onSoftDelete
@@ -345,6 +348,9 @@ const Table: FunctionComponent<IProps> = ({
 			onDelete ||
 			onPrint ||
 			onView ||
+			onPay ||
+			onClose ||
+			onAdd ||
 			onCancel ||
 			onRestore ||
 			onSoftDelete,

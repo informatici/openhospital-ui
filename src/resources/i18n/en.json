@@ -512,8 +512,7 @@
 		"errors": {
 			"load": "Unable to load reports.",
 			"download": "Unable to download the report.",
-			"invalidDateRange": "The end date must be on or after the start date.",
-			"unsupportedParameters": "This report uses unsupported parameters: {{parameters}}."
+			"invalidDateRange": "The end date must be on or after the start date."
 		}
 	},
 	"common": {
