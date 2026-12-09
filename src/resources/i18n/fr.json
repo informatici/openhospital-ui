@@ -959,6 +959,11 @@
 			"alreadysoftdeleted": {
 				"msg": "L'utilisateur est déjà défini comme supprimé."
 			}
+		},
+		"stat": {
+			"reporterror": {
+				"msg": "Une erreur s'est produite lors de la génération du rapport."
+			}
 		}
 	},
 	"exam": {

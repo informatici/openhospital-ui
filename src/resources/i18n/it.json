@@ -959,6 +959,11 @@
 			"alreadysoftdeleted": {
 				"msg": "L'utente è già stato marcato come rimosso"
 			}
+		},
+		"stat": {
+			"reporterror": {
+				"msg": "Qualcosa è andato storto durante la generazione del report"
+			}
 		}
 	},
 	"exam": {

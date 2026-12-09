@@ -127,7 +127,7 @@ export const Reports: FC = () => {
 			downloadReportBlob(blob, fileName, selectedFormat);
 			setDownloadError(undefined);
 		} catch (error) {
-			setDownloadError(getErrorMessage(error, t('reports.errors.download')));
+			setDownloadError(t(getErrorMessage(error, 'reports.errors.download')));
 		}
 	};
 
@@ -200,12 +200,12 @@ export const Reports: FC = () => {
 			{downloadError && <Alert severity="error">{downloadError}</Alert>}
 			{downloadState.hasFailed && (
 				<Alert severity="error">
-					{getErrorMessage(downloadState.error, t('reports.errors.download'))}
+					{t(getErrorMessage(downloadState.error, 'reports.errors.download'))}
 				</Alert>
 			)}
 			{reportsState.hasFailed && (
 				<Alert severity="error">
-					{getErrorMessage(reportsState.error, t('reports.errors.load'))}
+					{t(getErrorMessage(reportsState.error, 'reports.errors.load'))}
 				</Alert>
 			)}
 

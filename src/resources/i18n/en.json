@@ -959,6 +959,11 @@
 			"alreadysoftdeleted": {
 				"msg": "The user is already set as deleted."
 			}
+		},
+		"stat": {
+			"reporterror": {
+				"msg": "Something went wrong during report generation"
+			}
 		}
 	},
 	"exam": {
