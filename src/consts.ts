@@ -82,5 +82,4 @@ export const PATHS = {
 	admin_age_types: '/admin/types/ages',
 	admin_age_types_edit: '/admin/types/ages/edit',
 	admin_settings: '/admin/settings',
-	admin_set: '/admin/set',
 };
