@@ -417,7 +417,7 @@
 		"managebills": "Gestisci pagamenti",
 		"billrecords": "Pagamenti",
 		"visits": "Visita",
-    	"reports": "Rapporti",
+		"reports": "Rapporti",
 		"patients": "Pazienti",
 		"consultancy": "Consulenza",
 		"administration": "Amministrazione",
@@ -486,7 +486,7 @@
 			"opd": "OPD"
 		}
 	},
-  "reports": {
+	"reports": {
 		"title": "Rapporti",
 		"description": "Sfoglia i rapporti statistici disponibili o scarica gli elenchi degli esami e delle malattie.",
 		"listsTitle": "Elenchi disponibili",
@@ -512,7 +512,9 @@
 		"errors": {
 			"load": "Impossibile caricare i rapporti.",
 			"download": "Impossibile scaricare il rapporto.",
-			"invalidDateRange": "La date di fine deve essere identica o successiva alla date di inizio."
+			"invalidDateRange": "La data di fine deve essere identica o successiva alla data di inizio.",
+			"invalidMonth": "Inserisci un mese compreso tra 1 e 12.",
+			"invalidYear": "Inserisci un anno maggiore o uguale a 1900."
 		}
 	},
 	"common": {

@@ -15,6 +15,7 @@ import {
 	Select,
 	TextField,
 } from '@mui/material';
+import { debounce } from 'lodash';
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Table from '~/components/accessories/table/Table';
@@ -24,10 +25,10 @@ import { downloadReportBlob } from '~/libraries/downloadUtils/reportDownloads';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
 import {
 	downloadReportList,
+	downloadReset,
 	getReports,
 	launchStatisticReport,
 } from '~/state/reports';
-import { debounce } from 'lodash';
 import './styles.scss';
 
 type ParameterName = 'dateFrom' | 'dateTo' | 'month' | 'year';
@@ -98,7 +99,20 @@ export const Reports: FC = () => {
 	const needsYear = hasParameter(selectedParameters, 'year');
 	const hasParameters = needsDateFrom || needsDateTo || needsMonth || needsYear;
 
+	const isMonthInvalid =
+		needsMonth &&
+		!!parameters.month &&
+		(!Number.isInteger(Number(parameters.month)) ||
+			Number(parameters.month) < 1 ||
+			Number(parameters.month) > 12);
+	const isYearInvalid =
+		needsYear &&
+		!!parameters.year &&
+		(!Number.isInteger(Number(parameters.year)) ||
+			Number(parameters.year) < 1900);
 	const isParametersValid =
+		!isMonthInvalid &&
+		!isYearInvalid &&
 		(!needsDateFrom || !!parameters.dateFrom) &&
 		(!needsDateTo || !!parameters.dateTo) &&
 		(!needsMonth ||
@@ -116,6 +130,7 @@ export const Reports: FC = () => {
 		setSelectedReport(undefined);
 		setParameters({});
 		setDownloadError(undefined);
+		dispatch(downloadReset());
 	};
 
 	const saveDownload = (
@@ -133,6 +148,7 @@ export const Reports: FC = () => {
 
 	const handleListDownload = async (type: 'exams' | 'diseases') => {
 		setDownloadError(undefined);
+		dispatch(downloadReset());
 		const result = await dispatch(downloadReportList(type));
 		if (downloadReportList.fulfilled.match(result)) {
 			saveDownload(result.payload, `${type}-list`, 'pdf');
@@ -176,6 +192,7 @@ export const Reports: FC = () => {
 					setParameters({});
 					setFormat('pdf');
 					setDownloadError(undefined);
+					dispatch(downloadReset());
 				}}
 				disabled={downloadState.isLoading}
 				data-cy={`download-report-${report.fileName ?? index}`}
@@ -197,8 +214,10 @@ export const Reports: FC = () => {
 			<h2>{t('reports.title')}</h2>
 			<p>{t('reports.description')}</p>
 
-			{downloadError && <Alert severity="error">{downloadError}</Alert>}
-			{downloadState.hasFailed && (
+			{!selectedReport && downloadError && (
+				<Alert severity="error">{downloadError}</Alert>
+			)}
+			{!selectedReport && downloadState.hasFailed && (
 				<Alert severity="error">
 					{t(getErrorMessage(downloadState.error, 'reports.errors.download'))}
 				</Alert>
@@ -290,13 +309,21 @@ export const Reports: FC = () => {
 				<DialogTitle>
 					{selectedReport?.title ?? selectedReport?.fileName}
 				</DialogTitle>
-				<DialogContent 
-				className="reports__parameters" 
-				sx={{ 
-					paddingTop: '10px !important',
-					display: 'flex',
-					gap: '10px', 
-				}}
+				{downloadState.hasFailed && (
+					<Alert severity="error">
+						{t(
+							getErrorMessage(downloadState.error, 'reports.errors.download'),
+						)}
+					</Alert>
+				)}
+				{downloadError && <Alert severity="error">{downloadError}</Alert>}
+				<DialogContent
+					className="reports__parameters"
+					sx={{
+						paddingTop: '10px !important',
+						display: 'flex',
+						gap: '10px',
+					}}
 				>
 					{hasParameters ? (
 						<>
@@ -349,6 +376,12 @@ export const Reports: FC = () => {
 										setParameter('month', event.target.value)
 									}
 									slotProps={{ htmlInput: { min: 1, max: 12 } }}
+									error={isMonthInvalid}
+									helperText={
+										isMonthInvalid
+											? t('reports.errors.invalidMonth')
+											: undefined
+									}
 									required
 									fullWidth
 									data-cy="report-month"
@@ -361,6 +394,10 @@ export const Reports: FC = () => {
 									value={parameters.year ?? ''}
 									onChange={(event) => setParameter('year', event.target.value)}
 									slotProps={{ htmlInput: { min: 1900, max: 9999 } }}
+									error={isYearInvalid}
+									helperText={
+										isYearInvalid ? t('reports.errors.invalidYear') : undefined
+									}
 									required
 									fullWidth
 									data-cy="report-year"

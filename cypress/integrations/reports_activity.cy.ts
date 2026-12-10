@@ -90,6 +90,24 @@ describe('Reports activity', () => {
 		cy.dataCy('report-parameters-dialog').should('not.exist');
 	});
 
+	it('shows validation messages for an invalid month or year', () => {
+		cy.dataCy('download-report-PatientsByMonth').click();
+
+		cy.dataCy('report-month').find('input').type('13');
+		cy.dataCy('report-month').contains('Enter a month between 1 and 12.');
+		cy.dataCy('report-download').should('be.disabled');
+
+		cy.dataCy('report-month').find('input').clear().type('2');
+		cy.dataCy('report-year').find('input').type('1899');
+		cy.dataCy('report-year').contains(
+			'Enter a year greater than or equal to 1900.',
+		);
+		cy.dataCy('report-download').should('be.disabled');
+
+		cy.dataCy('report-year').find('input').clear().type('2026');
+		cy.dataCy('report-download').should('be.enabled');
+	});
+
 	it('sends date range parameters for a date-based report', () => {
 		cy.intercept('POST', '**/reports/statistics*').as('launchStatistic');
 

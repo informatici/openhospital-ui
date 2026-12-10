@@ -512,7 +512,9 @@
 		"errors": {
 			"load": "Impossible de charger les rapports.",
 			"download": "Impossible de télécharger le rapport.",
-			"invalidDateRange": "La date de fin doit être identique ou postérieure à la date de début."
+			"invalidDateRange": "La date de fin doit être identique ou postérieure à la date de début.",
+			"invalidMonth": "Saisissez un mois compris entre 1 et 12.",
+			"invalidYear": "Saisissez une année supérieure ou égale à 1900."
 		}
 	},
 	"common": {

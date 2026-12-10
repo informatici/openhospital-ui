@@ -512,7 +512,9 @@
 		"errors": {
 			"load": "Unable to load reports.",
 			"download": "Unable to download the report.",
-			"invalidDateRange": "The end date must be on or after the start date."
+			"invalidDateRange": "The end date must be on or after the start date.",
+			"invalidMonth": "Enter a month between 1 and 12.",
+			"invalidYear": "Enter a year greater than or equal to 1900."
 		}
 	},
 	"common": {

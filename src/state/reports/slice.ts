@@ -7,7 +7,11 @@ import * as thunks from './thunk';
 export const reportSlice = createSlice({
 	name: 'reports',
 	initialState: initial,
-	reducers: {},
+	reducers: {
+		downloadReset: (state) => {
+			state.download = initial.download;
+		},
+	},
 	extraReducers: (builder) =>
 		builder
 			// Get statistics reports list
@@ -43,3 +47,5 @@ export const reportSlice = createSlice({
 				state.download = ApiResponse.error(action.payload);
 			}),
 });
+
+export const { downloadReset } = reportSlice.actions;
