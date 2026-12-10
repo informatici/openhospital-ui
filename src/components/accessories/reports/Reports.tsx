@@ -74,6 +74,7 @@ export const Reports: FC = () => {
 	);
 
 	useEffect(() => {
+		dispatch(downloadReset());
 		dispatch(getReports());
 	}, [dispatch]);
 
@@ -311,9 +312,7 @@ export const Reports: FC = () => {
 				</DialogTitle>
 				{downloadState.hasFailed && (
 					<Alert severity="error">
-						{t(
-							getErrorMessage(downloadState.error, 'reports.errors.download'),
-						)}
+						{t(getErrorMessage(downloadState.error, 'reports.errors.download'))}
 					</Alert>
 				)}
 				{downloadError && <Alert severity="error">{downloadError}</Alert>}

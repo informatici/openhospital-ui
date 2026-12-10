@@ -124,6 +124,29 @@ describe('Reports activity', () => {
 			});
 	});
 
+	it('clears a failed list download after leaving and returning', () => {
+		cy.intercept('GET', '**/reports/exams-list*', {
+			statusCode: 404,
+			body: {
+				status: 'NOT_FOUND',
+				message: 'angal.stat.reporterror.msg',
+				debugMessage: 'angal.stat.reporterror.msg',
+			},
+		}).as('failedExamsList');
+
+		cy.dataCy('download-exams-list').click();
+		cy.wait('@failedExamsList');
+		cy.contains('Something went wrong during report generation').should(
+			'be.visible',
+		);
+
+		cy.visit('/dashboard');
+		cy.visit('/reports');
+		cy.contains('Something went wrong during report generation').should(
+			'not.exist',
+		);
+	});
+
 	it('downloads the examinations and diseases lists from their respective endpoints', () => {
 		cy.intercept('GET', '**/reports/exams-list*').as('examsList');
 		cy.intercept('GET', '**/reports/diseases-list*').as('diseasesList');
