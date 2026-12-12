@@ -3807,6 +3807,22 @@ paths:
                 type: boolean
       security:
       - bearerAuth: []
+  /reports:
+    get:
+      tags:
+      - Reports
+      operationId: getReportsList
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReportLauncherDTO"
+      security:
+      - bearerAuth: []
   /reports/exams-list:
     get:
       tags:
@@ -3814,8 +3830,19 @@ paths:
       operationId: printExamsListPdf
       responses:
         "200":
-          description: OK
+          description: Report generated
           content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Report template or resource bundle not found
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: byte
             application/json:
               schema:
                 type: string
@@ -3829,12 +3856,64 @@ paths:
       operationId: printDiseasesListPdf
       responses:
         "200":
-          description: OK
+          description: Report generated
           content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Report template or resource bundle not found
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: byte
             application/json:
               schema:
                 type: string
                 format: byte
+      security:
+      - bearerAuth: []
+  /reports/statistics:
+    post:
+      tags:
+      - Reports
+      summary: Launch a stat report
+      description: "Reports expecting fromdate/todate need inputValues.dateFrom and\
+        \ inputValues.dateTo (yyyy-MM-dd), reports expecting month/year need inputValues.month\
+        \ (1-12) and inputValues.year."
+      operationId: launchStatisticReport
+      parameters:
+      - name: format
+        in: query
+        description: "pdf (default), xlsx or xls"
+        required: false
+        schema:
+          type: string
+          default: pdf
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportLauncherDTO"
+        required: true
+      responses:
+        "200":
+          description: Report generated
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+            application/vnd.ms-excel:
+              schema:
+                type: string
+                format: binary
       security:
       - bearerAuth: []
   /pricelists/prices:
@@ -8203,6 +8282,59 @@ components:
       - smsNumber
       - smsText
       - smsUser
+    ReportInputValuesDTO:
+      type: object
+      properties:
+        dateFrom:
+          type: string
+          format: date
+          description: "Start of the period, for the reports expecting fromdate/todate"
+          example: 2026-01-01
+        dateTo:
+          type: string
+          format: date
+          description: "End of the period, for the reports expecting fromdate/todate"
+          example: 2026-01-31
+        month:
+          type: integer
+          format: int32
+          description: "Month (1-12), for the reports expecting month/year"
+          example: 10
+        year:
+          type: integer
+          format: int32
+          description: "Year, for the reports expecting month/year"
+          example: 2026
+    ReportLauncherDTO:
+      type: object
+      properties:
+        folder:
+          type: string
+          description: Folder holding the compiled report
+          example: rpt_stat
+        fileName:
+          type: string
+          description: Name of the report file (without extension)
+          example: POI_ByAgeBySex
+        title:
+          type: string
+          description: Localized title of the report
+          example: Patients by age and sex
+          readOnly: true
+        userInputParameters:
+          type: array
+          description: Names of the parameters the user is expected to provide
+          example:
+          - month
+          - year
+          items:
+            type: string
+          readOnly: true
+        inputValues:
+          $ref: "#/components/schemas/ReportInputValuesDTO"
+          description: "Values filled in by the user to launch the report: dateFrom/dateTo\
+            \ for fromdate/todate, month/year for month/year"
+          writeOnly: true
     MovementWardDTO:
       type: object
       properties:

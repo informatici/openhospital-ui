@@ -290,6 +290,9 @@ const Table: FunctionComponent<IProps> = ({
 			onDelete ||
 			onPrint ||
 			onView ||
+			onPay ||
+			onClose ||
+			onAdd ||
 			onCancel ||
 			onRestore ||
 			onSoftDelete
@@ -340,6 +343,18 @@ const Table: FunctionComponent<IProps> = ({
 		}
 		return;
 	};
+	const hasRowActions = Boolean(
+		onEdit ||
+			onDelete ||
+			onPrint ||
+			onView ||
+			onPay ||
+			onClose ||
+			onAdd ||
+			onCancel ||
+			onRestore ||
+			onSoftDelete,
+	);
 	const handleDelete = () => {
 		if (onDelete) onDelete(currentRow);
 		closeConfirmationDialog();
@@ -444,7 +459,7 @@ const Table: FunctionComponent<IProps> = ({
 									</TableCell>
 								);
 							})}
-							<TableCell>&nbsp;</TableCell>
+							{hasRowActions && <TableCell>&nbsp;</TableCell>}
 						</TableRow>
 					</TableHead>
 					<TableBody className="table_body">

@@ -1,0 +1,22 @@
+.reports {
+	padding-bottom: 32px;
+
+	.reports__listDownloads {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-bottom: 28px;
+	}
+
+	.reports__search {
+		margin-bottom: 16px;
+		max-width: 420px;
+		width: 100%;
+	}
+
+	.reports__loader {
+		display: flex;
+		justify-content: center;
+		padding: 24px;
+	}
+}

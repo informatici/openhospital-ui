@@ -417,6 +417,7 @@
 		"managebills": "Manage Bills",
 		"billrecords": "Bill Records",
 		"visits": "Visits",
+		"reports": "Reports",
 		"patients": "Patients",
 		"consultancy": "Consultancy",
 		"administration": "Administration",
@@ -483,6 +484,37 @@
 			"opd_admission": "OPD/Admission",
 			"admission": "Admission",
 			"opd": "OPD"
+		}
+	},
+	"reports": {
+		"title": "Reports",
+		"description": "Browse available statistical reports or download the examination and disease lists.",
+		"listsTitle": "Available lists",
+		"examsList": "Examinations list",
+		"diseasesList": "Diseases list",
+		"statisticsTitle": "Statistical reports",
+		"noReports": "No statistical reports are available.",
+		"search": "Search reports",
+		"noSearchResults": "No reports match your search.",
+		"download": "Download",
+		"columns": {
+			"name": "Report",
+			"actions": "Actions"
+		},
+		"parameters": {
+			"none": "This report does not require any parameters.",
+			"dateFrom": "From date",
+			"dateTo": "To date",
+			"month": "Month",
+			"year": "Year",
+			"format": "File format"
+		},
+		"errors": {
+			"load": "Unable to load reports.",
+			"download": "Unable to download the report.",
+			"invalidDateRange": "The end date must be on or after the start date.",
+			"invalidMonth": "Enter a month between 1 and 12.",
+			"invalidYear": "Enter a year greater than or equal to 1900."
 		}
 	},
 	"common": {
@@ -927,6 +959,11 @@
 		"userbrowser": {
 			"alreadysoftdeleted": {
 				"msg": "The user is already set as deleted."
+			}
+		},
+		"stat": {
+			"reporterror": {
+				"msg": "Something went wrong during report generation"
 			}
 		}
 	},
