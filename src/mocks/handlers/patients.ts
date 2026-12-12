@@ -44,6 +44,26 @@ export const patients = [
 				return response(200).json({ ...patientDTO, code: +code });
 		}
 	}),
+	http.delete('/patients/{code}/personal-data', async ({ response }) =>
+		response(200).json(true),
+	),
+	http.get('/patients/{code}/notes', async ({ response }) =>
+		response(200).json([
+			{ source: 'PATIENT', recordId: 1, text: 'Call the son' },
+			{
+				source: 'ADMISSION',
+				recordId: 7,
+				date: '2024-01-02T10:00:00',
+				text: 'Lives alone',
+			},
+			{
+				source: 'OPD_PRESCRIPTION',
+				recordId: 9,
+				date: '2024-01-03T09:00:00',
+				text: 'Paracetamol',
+			},
+		]),
+	),
 	http.put('/patients/{code}', async ({ params, response }) => {
 		const code = params.code;
 		switch (code) {

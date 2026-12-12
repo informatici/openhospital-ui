@@ -32,6 +32,15 @@ export const ADMIN_ROUTES: RouteObject[] = [
 			})),
 	},
 	{
+		path: getPath(PATHS.admin_patient_data),
+		lazy: async () =>
+			import('../../components/accessories/admin/patientData').then(
+				(module) => ({
+					Component: module.PatientData,
+				}),
+			),
+	},
+	{
 		path: getPath(PATHS.admin_diseases),
 		lazy: async () =>
 			import('../../components/accessories/admin/diseases').then((module) => ({

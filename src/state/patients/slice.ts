@@ -76,6 +76,15 @@ export const patientSlice = createSlice({
 			.addCase(thunks.getPatient.fulfilled, (state, { payload }) => {
 				if (typeof payload === 'object' && !isEmpty(payload)) {
 					state.selectedPatient = ApiResponse.value(payload);
+					// keep a patient already listed in the search results up to date (e.g. after the anonymization)
+					const results = state.searchResults.data;
+					if (results?.some((item) => item.code === payload.code)) {
+						state.searchResults = ApiResponse.value(
+							results.map((item) =>
+								item.code === payload.code ? payload : item,
+							),
+						);
+					}
 				} else {
 					state.selectedPatient = ApiResponse.error({
 						message: 'Unexpected response payload',
