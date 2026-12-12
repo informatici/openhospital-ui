@@ -127,7 +127,7 @@
 		"@storybook/react-vite": "^10.6.9",
 		"@types/classnames": "^2.3.4",
 		"@types/jquery": "^4.0.1",
-		"@types/lodash": "^4.17.21",
+		"@types/lodash": "^4.17.27",
 		"@types/node": "^25.0.2",
 		"@types/node-fetch": "^2.6.13",
 		"@types/pdfmake": "^0.2.12",
