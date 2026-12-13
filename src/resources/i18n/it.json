@@ -166,8 +166,46 @@
 		"emptylayout": "Nessun widget visualizzato. Inizia aggiungendo widget."
 	},
 	"patient": {
+		"anonymize": {
+			"button": "",
+			"title": "",
+			"info": "",
+			"anonymized": "",
+			"done": "",
+			"patient": "",
+			"notes": "",
+			"noteserror": "",
+			"source": {
+				"patient": "",
+				"admission": "",
+				"opd": "",
+				"opdprescription": "",
+				"laboratory": "",
+				"therapy": "",
+				"visit": "",
+				"examination": "",
+				"anamnesis": "",
+				"operation": "",
+				"administrativeissue": ""
+			},
+			"field": {
+				"familynote": "",
+				"patclosednote": "",
+				"patopennote": "",
+				"patsurgery": "",
+				"patallergy": "",
+				"pattherapy": "",
+				"patmedicine": "",
+				"patnote": "",
+				"phynutritionabnormal": "",
+				"phybowelabnormal": "",
+				"phydiuresisabnormal": "",
+				"phyperiodabnormal": "",
+				"phyhrtabnormal": ""
+			}
+		},
 		"address": "Indirizzo",
-		"administrativeissues": "Questioni amministrative da risolvere prima di erogare altri servizi",
+		"administrativeissues": "",
 		"birthdate": "Data di nascita",
 		"bloodtype": "Gruppo Sanguigno",
 		"city": "Città o provenienza",
@@ -429,6 +467,7 @@
 		"telemetry": "Telemetria",
 		"users": "Utenti e Gruppi",
 		"types": "Gestisci i Tipi",
+		"patientdata": "",
 		"hospitalInfo": "Informazioni dell'Ospedale",
 		"hospital": "Ospedale"
 	},
