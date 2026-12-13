@@ -8482,6 +8482,24 @@ components:
         text:
           type: string
           description: The note
+        field:
+          type: string
+          description: "The field of the record that holds the note, only for the anamnesis"
+          enum:
+          - FAMILY_NOTE
+          - PAT_CLOSED_NOTE
+          - PAT_OPEN_NOTE
+          - PAT_SURGERY
+          - PAT_ALLERGY
+          - PAT_THERAPY
+          - PAT_MEDICINE
+          - PAT_NOTE
+          - PHY_NUTRITION_ABNORMAL
+          - PHY_BOWEL_ABNORMAL
+          - PHY_DIURESIS_ABNORMAL
+          - PHY_PERIOD_ABNORMAL
+          - PHY_HRT_ABNORMAL
+          example: PAT_ALLERGY
     PageOpdDTO:
       type: object
       properties:

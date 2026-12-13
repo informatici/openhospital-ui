@@ -23,6 +23,7 @@ describe('Patient Data Activity specs', () => {
 		cy.dataCy('patient-notes').contains(
 			'OPD prescription 03/01/2024: Paracetamol',
 		);
+		cy.dataCy('patient-notes').contains('Anamnesis – Allergies: Penicillin');
 		cy.dataCy('close-dialog').click();
 		cy.dataCy('info-box').should('not.exist');
 	});

@@ -187,6 +187,21 @@
 				"anamnesis": "Anamnesis",
 				"operation": "Operation",
 				"administrativeissue": "Administrative issue"
+			},
+			"field": {
+				"familynote": "Remarks (Family)",
+				"patclosednote": "Remarks (Closed)",
+				"patopennote": "Remarks (Open)",
+				"patsurgery": "Surgeries",
+				"patallergy": "Allergies",
+				"pattherapy": "Therapies",
+				"patmedicine": "Usual Medications",
+				"patnote": "Remarks (Extra)",
+				"phynutritionabnormal": "Diet",
+				"phybowelabnormal": "Bowel",
+				"phydiuresisabnormal": "Diuresis",
+				"phyperiodabnormal": "Period",
+				"phyhrtabnormal": "HRT"
 			}
 		},
 		"address": "Address",

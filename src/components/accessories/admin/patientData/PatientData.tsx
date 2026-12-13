@@ -8,6 +8,7 @@ import warningIcon from '../../../../assets/warning-icon.png';
 import {
 	type PatientDTO,
 	type PatientNoteDTO,
+	PatientNoteDTOFieldEnum,
 	PatientNoteDTOSourceEnum,
 } from '../../../../generated';
 import { renderDate } from '../../../../libraries/formatUtils/dataFormatting';
@@ -38,6 +39,29 @@ const NOTE_SOURCE_LABELS: Record<PatientNoteDTOSourceEnum, string> = {
 	[PatientNoteDTOSourceEnum.Operation]: 'patient.anonymize.source.operation',
 	[PatientNoteDTOSourceEnum.AdministrativeIssue]:
 		'patient.anonymize.source.administrativeissue',
+};
+
+// the anamnesis has several note fields: one label for each
+const NOTE_FIELD_LABELS: Record<PatientNoteDTOFieldEnum, string> = {
+	[PatientNoteDTOFieldEnum.FamilyNote]: 'patient.anonymize.field.familynote',
+	[PatientNoteDTOFieldEnum.PatClosedNote]:
+		'patient.anonymize.field.patclosednote',
+	[PatientNoteDTOFieldEnum.PatOpenNote]: 'patient.anonymize.field.patopennote',
+	[PatientNoteDTOFieldEnum.PatSurgery]: 'patient.anonymize.field.patsurgery',
+	[PatientNoteDTOFieldEnum.PatAllergy]: 'patient.anonymize.field.patallergy',
+	[PatientNoteDTOFieldEnum.PatTherapy]: 'patient.anonymize.field.pattherapy',
+	[PatientNoteDTOFieldEnum.PatMedicine]: 'patient.anonymize.field.patmedicine',
+	[PatientNoteDTOFieldEnum.PatNote]: 'patient.anonymize.field.patnote',
+	[PatientNoteDTOFieldEnum.PhyNutritionAbnormal]:
+		'patient.anonymize.field.phynutritionabnormal',
+	[PatientNoteDTOFieldEnum.PhyBowelAbnormal]:
+		'patient.anonymize.field.phybowelabnormal',
+	[PatientNoteDTOFieldEnum.PhyDiuresisAbnormal]:
+		'patient.anonymize.field.phydiuresisabnormal',
+	[PatientNoteDTOFieldEnum.PhyPeriodAbnormal]:
+		'patient.anonymize.field.phyperiodabnormal',
+	[PatientNoteDTOFieldEnum.PhyHrtAbnormal]:
+		'patient.anonymize.field.phyhrtabnormal',
 };
 
 const PatientDataContent = () => {
@@ -146,8 +170,13 @@ const PatientDataContent = () => {
 									<p>{t('patient.anonymize.notes')}</p>
 									<ul>
 										{notes.map((note) => (
-											<li key={`${note.source}-${note.recordId}-${note.text}`}>
+											<li
+												key={`${note.source}-${note.recordId}-${note.field ?? ''}-${note.text}`}
+											>
 												{note.source && t(NOTE_SOURCE_LABELS[note.source])}
+												{note.field
+													? ` – ${t(NOTE_FIELD_LABELS[note.field])}`
+													: ''}
 												{note.date ? ` ${renderDate(note.date)}` : ''}:{' '}
 												{note.text}
 											</li>

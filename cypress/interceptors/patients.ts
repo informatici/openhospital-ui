@@ -84,6 +84,12 @@ export const patients = [
 				date: '2024-01-03T09:00:00',
 				text: 'Paracetamol',
 			},
+			{
+				source: 'ANAMNESIS',
+				recordId: 5,
+				text: 'Penicillin',
+				field: 'PAT_ALLERGY',
+			},
 		]),
 	),
 ];
