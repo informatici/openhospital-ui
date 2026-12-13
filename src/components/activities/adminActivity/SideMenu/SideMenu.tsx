@@ -8,12 +8,14 @@ import {
 	LocalDrink,
 	LocalHospitalSharp,
 	People,
+	PersonOff,
 	SupervisedUserCircle,
 } from '@mui/icons-material';
 import { type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 import { PATHS } from '~/consts';
+import { usePermission } from '~/libraries/permissionUtils/usePermission';
 import { useAppSelector } from '../../../../libraries/hooks/redux';
 import Button from '../../../accessories/button/Button';
 import { MenuItem } from '../../../accessories/menuItem';
@@ -27,6 +29,7 @@ const SideMenu = () => {
 	const location = useLocation();
 
 	const hospital = useAppSelector((state) => state.hospital.getHospital);
+	const canAnonymize = usePermission('patient.anonymize');
 
 	const changeAdminSection = useCallback(
 		(section: IAdminSection) => {
@@ -68,6 +71,14 @@ const SideMenu = () => {
 			key: 'types',
 			icon: <GroupWork fontSize="small" />,
 		},
+		...(canAnonymize
+			? [
+					{
+						key: 'patientdata' as IAdminSection,
+						icon: <PersonOff fontSize="small" />,
+					},
+				]
+			: []),
 	];
 
 	return (

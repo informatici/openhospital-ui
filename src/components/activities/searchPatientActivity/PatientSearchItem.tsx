@@ -48,6 +48,14 @@ const PatientSearchItem: FunctionComponent<IPatientSearchItemProps> = ({
 						<div className="patientSearchItem__profile__content__name">
 							{`${patient.firstName || ''} ${patient.secondName || ''}`}
 						</div>
+						{patient.anonymized && (
+							<div
+								className="patientSearchItem__profile__content__anonymized"
+								data-cy="patient-anonymized"
+							>
+								{t('patient.anonymize.anonymized')}
+							</div>
+						)}
 						<div className="patientSearchItem__profile__content__status">
 							{patient?.status === PatientDTOStatusEnum.I ? (
 								<div className="patientDetails_status_wrapper patientDetails_status_in">
