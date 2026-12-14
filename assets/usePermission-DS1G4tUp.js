@@ -1,0 +1,1 @@
+import{t as e}from"./usePermissions-Gd00ViIW.js";var t=t=>(e(),!0);export{t};

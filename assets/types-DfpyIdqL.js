@@ -1,0 +1,1 @@
+import{i as e,t}from"./useTranslation-Bk-6up2t.js";import{t as n}from"./InfoBox-j5DvdYnz.js";import"./TypesAdmin-BhGN3p5c.js";import"./agetypes-csOYgkg4.js";import"./components-C6T7zj9Z.js";var r=e(),i=()=>{let{t:e}=t();return(0,r.jsx)(n,{type:`info`,message:e(`types.chooseATypeToStart`)})};export{i as Empty};

@@ -1,0 +1,1 @@
+import{s as e}from"./consts-DB1L0yVj.js";import{v as t}from"./Button-vLqQr9zj.js";var n=t(e=>e.main.authentication?.data?.permissions,e=>e||[]),r=()=>e(n);export{r as t};
