@@ -25,6 +25,7 @@ import { patients } from './patients';
 import { permissions } from './permissions';
 import { pregnantTreatmentTypes } from './pregnantTreatmentTypes';
 import { prices } from './prices';
+import { reports } from './reports';
 import { settings } from './settings';
 import { suppliers } from './suppliers';
 import { therapies } from './therapies';
@@ -62,6 +63,7 @@ export const handlers: Parameters<typeof setupWorker> = [
 	...permissions,
 	...pregnantTreatmentTypes,
 	...prices,
+	...reports,
 	...settings,
 	...suppliers,
 	...therapies,

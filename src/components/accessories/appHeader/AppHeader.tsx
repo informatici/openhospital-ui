@@ -76,6 +76,7 @@ const AppHeader: FunctionComponent<IOwnProps> = ({ breadcrumbMap }) => {
 	const canAccessVisit = usePermission('opds.access');
 	const canAccessLaboratory = usePermission('laboratories.access');
 	const canAccessDashboard = usePermission('dashboard.access');
+	const canAccessReports = usePermission('reports.read');
 	const canAccessAdmin = usePermission('admin.access');
 
 	return (
@@ -189,6 +190,14 @@ const AppHeader: FunctionComponent<IOwnProps> = ({ breadcrumbMap }) => {
 									onClick={() => navigateFromMenu(PATHS.laboratory)}
 								>
 									{t('nav.laboratory')}
+								</div>
+							)}
+							{canAccessReports && (
+								<div
+									className="appHeader__nav__item"
+									onClick={() => navigateFromMenu(PATHS.reports)}
+								>
+									{t('nav.reports')}
 								</div>
 							)}
 						</div>
