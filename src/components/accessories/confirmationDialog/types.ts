@@ -2,7 +2,7 @@ export interface IProps {
 	isOpen: boolean;
 	title: string;
 	icon: string;
-	info: string;
+	info: React.ReactNode;
 	primaryButtonLabel: string;
 	secondaryButtonLabel?: string;
 	handlePrimaryButtonClick: () => void;
