@@ -57,7 +57,10 @@ const reportFileName = (report: ReportLauncherDTO) =>
 	(report.fileName ?? report.title ?? 'report').replace(/[\\/:*?"<>|]/g, '_');
 
 export const Reports: FC = () => {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
+	const language = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split(
+		'-',
+	)[0];
 	const dispatch = useAppDispatch();
 	const reportsState = useAppSelector((state) => state.reports.reports);
 	const downloadState = useAppSelector((state) => state.reports.download);
@@ -75,8 +78,8 @@ export const Reports: FC = () => {
 
 	useEffect(() => {
 		dispatch(downloadReset());
-		dispatch(getReports());
-	}, [dispatch]);
+		dispatch(getReports(language));
+	}, [dispatch, language]);
 
 	useEffect(
 		() => () => {
@@ -150,7 +153,7 @@ export const Reports: FC = () => {
 	const handleListDownload = async (type: 'exams' | 'diseases') => {
 		setDownloadError(undefined);
 		dispatch(downloadReset());
-		const result = await dispatch(downloadReportList(type));
+		const result = await dispatch(downloadReportList({ type, lang: language }));
 		if (downloadReportList.fulfilled.match(result)) {
 			saveDownload(result.payload, `${type}-list`, 'pdf');
 		}
@@ -169,7 +172,9 @@ export const Reports: FC = () => {
 			...selectedReport,
 			...(hasParameters ? { inputValues } : {}),
 		};
-		const result = await dispatch(launchStatisticReport({ report, format }));
+		const result = await dispatch(
+			launchStatisticReport({ report, format, lang: language }),
+		);
 		if (launchStatisticReport.fulfilled.match(result)) {
 			saveDownload(result.payload, reportFileName(selectedReport), format);
 			handleDialogClose();

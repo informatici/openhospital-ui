@@ -3812,6 +3812,14 @@ paths:
       tags:
       - Reports
       operationId: getReportsList
+      parameters:
+      - name: lang
+        in: query
+        description: Report language tag (defaults to server language)
+        required: false
+        schema:
+          type: string
+        example: en
       responses:
         "200":
           description: OK
@@ -3828,6 +3836,14 @@ paths:
       tags:
       - Reports
       operationId: printExamsListPdf
+      parameters:
+      - name: lang
+        in: query
+        description: Report language tag (defaults to server language)
+        required: false
+        schema:
+          type: string
+        example: en
       responses:
         "200":
           description: Report generated
@@ -3854,6 +3870,14 @@ paths:
       tags:
       - Reports
       operationId: printDiseasesListPdf
+      parameters:
+      - name: lang
+        in: query
+        description: Report language tag (defaults to server language)
+        required: false
+        schema:
+          type: string
+        example: en
       responses:
         "200":
           description: Report generated
@@ -3892,6 +3916,13 @@ paths:
         schema:
           type: string
           default: pdf
+      - name: lang
+        in: query
+        description: Report language tag (defaults to server language)
+        required: false
+        schema:
+          type: string
+        example: en
       requestBody:
         content:
           application/json:

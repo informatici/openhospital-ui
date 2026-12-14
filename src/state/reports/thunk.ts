@@ -36,16 +36,16 @@ const errorResponse = async (error: unknown): Promise<unknown> => {
 
 export const getReports = createAsyncThunk(
 	'reports/getReports',
-	async (_, thunkApi) =>
-		firstValueFrom(wrapper(() => api.getReportsList())).catch(async (error) =>
-			thunkApi.rejectWithValue(await errorResponse(error)),
+	async (lang: string, thunkApi) =>
+		firstValueFrom(wrapper(() => api.getReportsList({ lang }))).catch(
+			async (error) => thunkApi.rejectWithValue(await errorResponse(error)),
 		),
 );
 
 export const launchStatisticReport = createAsyncThunk(
 	'reports/launchStatisticReport',
 	async (
-		payload: { report: ReportLauncherDTO; format: ReportFormat },
+		payload: { report: ReportLauncherDTO; format: ReportFormat; lang: string },
 		thunkApi,
 	) => {
 		try {
@@ -54,6 +54,7 @@ export const launchStatisticReport = createAsyncThunk(
 					api.launchStatisticReport({
 						reportLauncherDTO: payload.report,
 						format: payload.format,
+						lang: payload.lang,
 					}),
 				REPORT_MIME_TYPES[payload.format],
 			);
@@ -65,13 +66,13 @@ export const launchStatisticReport = createAsyncThunk(
 
 export const downloadReportList = createAsyncThunk(
 	'reports/downloadReportList',
-	async (type: 'exams' | 'diseases', thunkApi) => {
+	async (payload: { type: 'exams' | 'diseases'; lang: string }, thunkApi) => {
 		try {
 			return await readReport(
 				() =>
-					type === 'exams'
-						? api.printExamsListPdf()
-						: api.printDiseasesListPdf(),
+					payload.type === 'exams'
+						? api.printExamsListPdf({ lang: payload.lang })
+						: api.printDiseasesListPdf({ lang: payload.lang }),
 				'application/pdf',
 			);
 		} catch (error) {

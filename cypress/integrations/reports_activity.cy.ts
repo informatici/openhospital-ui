@@ -85,6 +85,7 @@ describe('Reports activity', () => {
 				year: 2026,
 			});
 			expect(new URL(request.url).searchParams.get('format')).to.equal('pdf');
+			expect(new URL(request.url).searchParams.get('lang')).to.equal('en');
 		});
 		cy.get('@createObjectURL').should('have.been.calledOnce');
 		cy.dataCy('report-parameters-dialog').should('not.exist');
@@ -158,9 +159,22 @@ describe('Reports activity', () => {
 		);
 
 		cy.dataCy('download-exams-list').click();
-		cy.wait('@examsList');
+		cy.wait('@examsList').then(({ request }) => {
+			expect(new URL(request.url).searchParams.get('lang')).to.equal('en');
+		});
 		cy.dataCy('download-diseases-list').click();
-		cy.wait('@diseasesList');
+		cy.wait('@diseasesList').then(({ request }) => {
+			expect(new URL(request.url).searchParams.get('lang')).to.equal('en');
+		});
 		cy.get('@createObjectURL').should('have.been.calledTwice');
+	});
+
+	it('uses the selected language when reloading reports', () => {
+		cy.get('.langSwitcher select').select('en');
+		cy.intercept('GET', '**/reports*').as('reportsReload');
+		cy.get('.langSwitcher select').select('it');
+		cy.wait('@reportsReload').then(({ request }) => {
+			expect(new URL(request.url).searchParams.get('lang')).to.equal('it');
+		});
 	});
 });
