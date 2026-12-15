@@ -35,6 +35,7 @@ export const PATHS = {
 	admin_vaccines_new: '/admin/vaccines/new',
 	admin_vaccines_edit: '/admin/vaccines/:code/edit',
 	admin_wards: '/admin/wards',
+	admin_patient_data: '/admin/patientdata',
 	admin_wards_new: '/admin/wards/new',
 	admin_wards_edit: '/admin/wards/:id/edit',
 	admin_diseases: '/admin/diseases',

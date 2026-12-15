@@ -12,4 +12,5 @@ export type IAdminSection =
 	| 'settings'
 	| 'users'
 	| 'types'
+	| 'patientdata'
 	| 'hospitalInfo';

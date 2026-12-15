@@ -4219,6 +4219,31 @@ paths:
                   $ref: "#/components/schemas/PatientVaccineDTO"
       security:
       - bearerAuth: []
+  /patients/{code}/notes:
+    get:
+      tags:
+      - Patients
+      summary: "The notes of a patient and of its records, to review by hand before\
+        \ the anonymization."
+      operationId: getPatientNotes
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PatientNoteDTO"
+      security:
+      - bearerAuth: []
   /patients/search:
     get:
       tags:
@@ -6222,6 +6247,28 @@ paths:
                 type: boolean
       security:
       - bearerAuth: []
+  /patients/{code}/personal-data:
+    delete:
+      tags:
+      - Patients
+      summary: Irreversibly anonymize a patient's personal data.
+      operationId: anonymizePatient
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
   /operations/rows/{code}:
     delete:
       tags:
@@ -6428,11 +6475,11 @@ components:
           format: int32
           description: lock
           example: 0
-        opd:
-          type: boolean
         female:
           type: boolean
         male:
+          type: boolean
+        opd:
           type: boolean
         pharmacy:
           type: boolean
@@ -6604,6 +6651,10 @@ components:
           type: string
           description: Current anamnesis
           maxLength: 255
+        anonymized:
+          type: boolean
+          description: Whether the patient has been anonymized
+          readOnly: true
         status:
           type: string
           description: Status
@@ -8628,6 +8679,58 @@ components:
             $ref: "#/components/schemas/PatientDTO"
         pageInfo:
           $ref: "#/components/schemas/PageInfoDTO"
+    PatientNoteDTO:
+      type: object
+      description: A non-empty note of a patient or of one of its records
+      properties:
+        source:
+          type: string
+          description: Where the note is
+          enum:
+          - PATIENT
+          - ADMISSION
+          - OPD
+          - OPD_PRESCRIPTION
+          - LABORATORY
+          - THERAPY
+          - VISIT
+          - EXAMINATION
+          - ANAMNESIS
+          - OPERATION
+          - ADMINISTRATIVE_ISSUE
+          example: ADMISSION
+        recordId:
+          type: integer
+          format: int32
+          description: The id of that record
+          example: 12
+        date:
+          type: string
+          format: date-time
+          description: The date of that record
+          example: 2020-03-19T14:58:00
+        text:
+          type: string
+          description: The note
+        field:
+          type: string
+          description: "The field of the record that holds the note, only for the\
+            \ anamnesis"
+          enum:
+          - FAMILY_NOTE
+          - PAT_CLOSED_NOTE
+          - PAT_OPEN_NOTE
+          - PAT_SURGERY
+          - PAT_ALLERGY
+          - PAT_THERAPY
+          - PAT_MEDICINE
+          - PAT_NOTE
+          - PHY_NUTRITION_ABNORMAL
+          - PHY_BOWEL_ABNORMAL
+          - PHY_DIURESIS_ABNORMAL
+          - PHY_PERIOD_ABNORMAL
+          - PHY_HRT_ABNORMAL
+          example: PAT_ALLERGY
     PageOpdDTO:
       type: object
       properties:
