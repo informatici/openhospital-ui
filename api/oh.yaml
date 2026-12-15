@@ -4147,6 +4147,31 @@ paths:
                   $ref: "#/components/schemas/PatientNoteDTO"
       security:
       - bearerAuth: []
+  /patients/{code}/notes:
+    get:
+      tags:
+      - Patients
+      summary: "The notes of a patient and of its records, to review by hand before\
+        \ the anonymization."
+      operationId: getPatientNotes
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PatientNoteDTO"
+      security:
+      - bearerAuth: []
   /patients/search:
     get:
       tags:
@@ -6183,6 +6208,28 @@ paths:
         required: true
         schema:
           type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
+  /patients/{code}/personal-data:
+    delete:
+      tags:
+      - Patients
+      summary: Irreversibly anonymize a patient's personal data.
+      operationId: anonymizePatient
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
       responses:
         "200":
           description: OK
