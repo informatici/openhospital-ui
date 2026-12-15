@@ -166,6 +166,44 @@
 		"emptylayout": "ዝኾነ ዝተራእየ ዊጀት የለን። ዊጀት ብምውሳኽ ጀምር"
 	},
 	"patient": {
+		"anonymize": {
+			"button": "",
+			"title": "",
+			"info": "",
+			"anonymized": "",
+			"done": "",
+			"patient": "",
+			"notes": "",
+			"noteserror": "",
+			"source": {
+				"patient": "",
+				"admission": "",
+				"opd": "",
+				"opdprescription": "",
+				"laboratory": "",
+				"therapy": "",
+				"visit": "",
+				"examination": "",
+				"anamnesis": "",
+				"operation": "",
+				"administrativeissue": ""
+			},
+			"field": {
+				"familynote": "",
+				"patclosednote": "",
+				"patopennote": "",
+				"patsurgery": "",
+				"patallergy": "",
+				"pattherapy": "",
+				"patmedicine": "",
+				"patnote": "",
+				"phynutritionabnormal": "",
+				"phybowelabnormal": "",
+				"phydiuresisabnormal": "",
+				"phyperiodabnormal": "",
+				"phyhrtabnormal": ""
+			}
+		},
 		"address": "አድራሻ",
 		"administrativeissues": "",
 		"birthdate": "ዕለት ልደት",
@@ -429,6 +467,7 @@
 		"telemetry": "ቴሌሜትሪ",
 		"users": "ተጠቀምቲ &amp; ጉጅለታት",
 		"types": "ዓይነታት ምምሕዳር",
+		"patientdata": "",
 		"hospitalInfo": "ሆስፒታል ሓበሬታ",
 		"hospital": "ሆስፒታል"
 	},

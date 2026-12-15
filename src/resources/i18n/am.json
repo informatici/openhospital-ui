@@ -166,6 +166,44 @@
 		"emptylayout": "ምንም የታየ መግብር የለም። መግብሮችን በማከል ይጀምሩ"
 	},
 	"patient": {
+		"anonymize": {
+			"button": "",
+			"title": "",
+			"info": "",
+			"anonymized": "",
+			"done": "",
+			"patient": "",
+			"notes": "",
+			"noteserror": "",
+			"source": {
+				"patient": "",
+				"admission": "",
+				"opd": "",
+				"opdprescription": "",
+				"laboratory": "",
+				"therapy": "",
+				"visit": "",
+				"examination": "",
+				"anamnesis": "",
+				"operation": "",
+				"administrativeissue": ""
+			},
+			"field": {
+				"familynote": "",
+				"patclosednote": "",
+				"patopennote": "",
+				"patsurgery": "",
+				"patallergy": "",
+				"pattherapy": "",
+				"patmedicine": "",
+				"patnote": "",
+				"phynutritionabnormal": "",
+				"phybowelabnormal": "",
+				"phydiuresisabnormal": "",
+				"phyperiodabnormal": "",
+				"phyhrtabnormal": ""
+			}
+		},
 		"address": "አድራሻ",
 		"administrativeissues": "",
 		"birthdate": "የልደት ቀን",
@@ -429,6 +467,7 @@
 		"telemetry": "ቴሌሜትሪ",
 		"users": "ተጠቃሚዎች እና ቡድኖች",
 		"types": "ዓይነቶችን ያስተዳድሩ",
+		"patientdata": "",
 		"hospitalInfo": "የሆስፒታል መረጃ",
 		"hospital": "ሆስፒታል"
 	},

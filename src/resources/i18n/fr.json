@@ -166,6 +166,44 @@
 		"emptylayout": "Aucun widget à afficher."
 	},
 	"patient": {
+		"anonymize": {
+			"button": "",
+			"title": "",
+			"info": "",
+			"anonymized": "",
+			"done": "",
+			"patient": "",
+			"notes": "",
+			"noteserror": "",
+			"source": {
+				"patient": "",
+				"admission": "",
+				"opd": "",
+				"opdprescription": "",
+				"laboratory": "",
+				"therapy": "",
+				"visit": "",
+				"examination": "",
+				"anamnesis": "",
+				"operation": "",
+				"administrativeissue": ""
+			},
+			"field": {
+				"familynote": "",
+				"patclosednote": "",
+				"patopennote": "",
+				"patsurgery": "",
+				"patallergy": "",
+				"pattherapy": "",
+				"patmedicine": "",
+				"patnote": "",
+				"phynutritionabnormal": "",
+				"phybowelabnormal": "",
+				"phydiuresisabnormal": "",
+				"phyperiodabnormal": "",
+				"phyhrtabnormal": ""
+			}
+		},
 		"address": "Adresse",
 		"administrativeissues": "",
 		"birthdate": "Date de naissance",
@@ -429,6 +467,7 @@
 		"telemetry": "Télémétrie",
 		"users": "Utilisateurs & Groupes",
 		"types": "Gérer les types",
+		"patientdata": "",
 		"hospitalInfo": "Informations sur l'hôpital",
 		"hospital": "Hôpital"
 	},
