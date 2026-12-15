@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router';
 import checkIcon from '../../../assets/check-icon.png';
+import warningIcon from "../../../assets/warning-icon.png";
 import { PATHS } from '../../../consts';
 import type { PatientDTO } from '../../../generated';
 import { updateFields } from '../../../libraries/formDataHandling/functions';
@@ -10,10 +11,11 @@ import { useAppDispatch, useAppSelector } from '../../../libraries/hooks/redux';
 import { Permission } from '../../../libraries/permissionUtils/Permission';
 import { scrollToElement } from '../../../libraries/uiUtils/scrollToElement';
 import {
-	getPatient,
-	updatePatient,
-	updatePatientReset,
-} from '../../../state/patients';
+  getPatient,
+  updatePatient,
+  updatePatientReset,
+  isPatientIdentifierPresent,
+} from "../../../state/patients";
 import AppHeader from '../../accessories/appHeader/AppHeader';
 import ConfirmationDialog from '../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../accessories/footer/Footer';
@@ -36,6 +38,9 @@ export const EditPatientActivity = () => {
 			hasFailed: state.patients.updatePatient.status === 'FAIL',
 			patient: state.patients.selectedPatient,
 		}));
+
+	const [isPatientIdentifierExist, setIsPatientIdentifierExist] = useState<boolean>(false);
+	const [formValues, setFormValues] = useState<PatientDTO | null>(null);
 
 	// Reset patient update state to avoid error displaying
 	// in patient details activity.
@@ -67,7 +72,24 @@ export const EditPatientActivity = () => {
 	) as string;
 
 	const onSubmit = (updatePatientValues: PatientDTO) => {
-		if (patient?.data?.code)
+		if (patient?.data?.identifier && patient?.data?.identifier === updatePatientValues.identifier) {
+			handleUpdatePatient(updatePatientValues);
+		} else {
+			dispatch(
+				isPatientIdentifierPresent(updatePatientValues.identifier ?? ""),
+			).then((response) => {
+				if (response.payload === true) {
+					setIsPatientIdentifierExist(true);
+					setFormValues(updatePatientValues);
+				} else {
+					handleUpdatePatient(updatePatientValues);
+				}
+			});
+		}
+	};
+
+	const handleUpdatePatient = (updatePatientValues: PatientDTO) => {
+		if (patient?.data?.code) {
 			dispatch(
 				updatePatient({
 					code: patient?.data?.code,
@@ -77,8 +99,9 @@ export const EditPatientActivity = () => {
 						allergies: patient.data?.allergies,
 						anamnesis: patient.data?.anamnesis,
 					},
-				}),
+				})
 			);
+		}
 	};
 
 	const [activityTransitionState, setActivityTransitionState] =
@@ -100,12 +123,19 @@ export const EditPatientActivity = () => {
 			setShouldResetForm(true);
 		} else if (activityTransitionState === 'TO_KEEP_EDITING') {
 			setOpenConfirmationMessage(false);
+			setIsPatientIdentifierExist(false);
 			setActivityTransitionState('IDLE');
 		}
 	}, [activityTransitionState]);
 
 	useEffect(() => {
 		setOpenConfirmationMessage(hasSucceeded);
+	}, [hasSucceeded]);
+
+	useEffect(() => {
+		if (hasSucceeded) {
+			setFormValues(null);
+		}
 	}, [hasSucceeded]);
 
 	const infoBoxRef = useRef<HTMLDivElement>(null);
@@ -121,6 +151,7 @@ export const EditPatientActivity = () => {
 		setShouldResetForm(false);
 		setActivityTransitionState('IDLE');
 		scrollToElement(null);
+		setOpenConfirmationMessage(false);
 	};
 
 	switch (activityTransitionState) {
@@ -169,6 +200,24 @@ export const EditPatientActivity = () => {
 									}
 									handleSecondaryButtonClick={() =>
 										setActivityTransitionState('TO_KEEP_EDITING')
+									}
+								/>
+								<ConfirmationDialog
+									isOpen={isPatientIdentifierExist}
+									title={t('common.existingidentifier')}
+									icon={warningIcon}
+									info={t('common.identifierallreadyused')}
+									primaryButtonLabel={t('common.submit')}
+									secondaryButtonLabel={t('common.discard')}
+									handlePrimaryButtonClick={() => {
+											if (formValues) {
+												handleUpdatePatient(formValues);
+											}
+											setIsPatientIdentifierExist(false);
+										}
+									}
+									handleSecondaryButtonClick={() => 
+										setIsPatientIdentifierExist(false)
 									}
 								/>
 							</Permission>

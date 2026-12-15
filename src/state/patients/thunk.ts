@@ -22,12 +22,10 @@ export const searchPatient = createAsyncThunk(
 				.then((result) => (result ? [result] : []))
 				.catch((error) => thunkApi.rejectWithValue(error.response));
 		}
-		if (values.existingCode) {
+		if (values.identifier) {
 			return firstValueFrom(
-				wrapper(() => api.searchPatientByExistingCode({ existingCode: values.existingCode })),
-			)
-				.then((result) => (result ? [result] : []))
-				.catch((error) => thunkApi.rejectWithValue(error.response));
+				wrapper(() => api.searchPatientByIdentifier({ identifier: values.identifier })),
+			).catch((error) => thunkApi.rejectWithValue(error.response));
 		}
 		return firstValueFrom(
 			wrapper(() =>
@@ -83,6 +81,14 @@ export const updatePatient = createAsyncThunk(
 	'patients/updatePatient',
 	async (payload: UpdatePatientRequest, thunkApi) =>
 		firstValueFrom(wrapper(() => api.updatePatient(payload))).catch((error) =>
+			thunkApi.rejectWithValue(error.response),
+		),
+);
+
+export const isPatientIdentifierPresent = createAsyncThunk(
+	'patients/isPatientIdentifierPresent',
+	async (identifier: string, thunkApi) =>
+		firstValueFrom(wrapper(() => api.isPatientIdentifierPresent({ identifier }))).catch((error) =>
 			thunkApi.rejectWithValue(error.response),
 		),
 );

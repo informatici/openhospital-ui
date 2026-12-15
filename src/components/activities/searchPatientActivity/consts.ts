@@ -22,7 +22,7 @@ export const initialFields: TFields<TFieldName> = {
 		value: '',
 		type: 'text',
 	},
-	existingCode: {
+	identifier: {
 		value: '',
 		type: 'text',
 	},

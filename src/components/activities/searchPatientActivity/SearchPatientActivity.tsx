@@ -56,7 +56,7 @@ export const SearchPatientActivity = () => {
 		secondName: '',
 		birthDate: '',
 		address: '',
-		existingCode: '',
+		identifier: '',
 	};
 
 	const validationSchema = object({
@@ -192,11 +192,11 @@ export const SearchPatientActivity = () => {
                 <div className="row center-xs">
                   <div className="searchPatient__existingCode">
                     <TextField
-                      field={formik.getFieldProps("existingCode")}
+                      field={formik.getFieldProps("identifier")}
                       theme="regular"
-                      label={t("patient.existingCode")}
-                      isValid={isValid("existingCode")}
-                      errorText={getErrorText("existingCode")}
+                      label={t("patient.identifier")}
+                      isValid={isValid("identifier")}
+                      errorText={getErrorText("identifier")}
                       onBlur={formik.handleBlur}
                       disabled={isSearchById}
                     />

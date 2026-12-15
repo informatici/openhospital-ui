@@ -20,7 +20,7 @@ export type TValues = {
 	secondName: string;
 	birthDate: string;
 	address: string;
-	existingCode: string;
+	identifier: string;
 };
 
 export type TFieldName =
@@ -29,6 +29,6 @@ export type TFieldName =
 	| 'secondName'
 	| 'birthDate'
 	| 'address'
-	| 'existingCode';
+	| 'identifier';
 
 export type TActivityTransitionState = 'IDLE' | 'TO_PATIENT_DETAILS';

@@ -20,4 +20,4 @@ export type TFieldName =
 	| 'secondName'
 	| 'birthDate'
 	| 'address'
-	| 'existingCode';
+	| 'identifier';

@@ -24,6 +24,9 @@ export const patientSlice = createSlice({
 		updatePatientReset: (state) => {
 			state.updatePatient = initial.updatePatient;
 		},
+		isPatientIdentifierPresentReset: (state) => {
+			state.isPatientIdentifierPresent = initial.isPatientIdentifierPresent;
+		}
 	},
 	extraReducers: (builder) =>
 		builder
@@ -104,6 +107,16 @@ export const patientSlice = createSlice({
 			})
 			.addCase(thunks.updatePatient.rejected, (state, action) => {
 				state.updatePatient = ApiResponse.error(action.payload);
+			})
+			// Is Patient Identifier Present
+			.addCase(thunks.isPatientIdentifierPresent.pending, (state) => {
+				state.isPatientIdentifierPresent = ApiResponse.loading();
+			})
+			.addCase(thunks.isPatientIdentifierPresent.fulfilled, (state, action) => {
+				state.isPatientIdentifierPresent = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.isPatientIdentifierPresent.rejected, (state, action) => {
+				state.isPatientIdentifierPresent = ApiResponse.error(action.payload);
 			}),
 });
 
@@ -113,4 +126,5 @@ export const {
 	searchPatientsReset,
 	createPatientReset,
 	updatePatientReset,
+	isPatientIdentifierPresentReset,
 } = patientSlice.actions;

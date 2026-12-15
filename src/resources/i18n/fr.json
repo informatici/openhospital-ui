@@ -234,7 +234,7 @@
 		"updatesuccessful": "Le patient a été modifié avec succès.",
 		"createother": "Ajouter un autre patient",
 		"status": "État de santé",
-		"existingCode": "Code existant"
+		"identifier": "Identifiant"
 	},
 	"opd": {
 		"newopd": "Créer une nouvelle visite OPD",
@@ -546,6 +546,8 @@
 		"discardconfirmationmessage": "Toutes les modifications non enregistrées seront perdues. Continuer ?",
 		"emptydataforfilter": "Données vides pour le filtre spécifié",
 		"addanotherrow": "Ajouter une opération",
+		"existingidentifier": "Identifiant existant",
+		"identifierallreadyused": "L'identifiant spécifié est déjà utilisé, voulez-vous continuer l'enregistrement?",
 		"hospitalname": "Votre Hôpital",
 		"maxlengthexceeded": "Longueur dépassée. Le maximum est {{maxLength}}",
 		"retry": "Réessayer",

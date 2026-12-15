@@ -38,4 +38,4 @@ export type TPatientDataFormFieldName =
 	| 'parentTogether'
 	| 'taxCode'
 	| 'blobPhoto'
-	| 'existingCode';
+	| 'identifier';

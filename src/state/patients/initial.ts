@@ -8,4 +8,5 @@ export const initial: IPatientsState = {
 	updatePatient: new ApiResponse({ status: 'IDLE' }),
 	getCities: new ApiResponse({ status: 'IDLE', data: [] }),
 	getPatients: new ApiResponse({ status: 'IDLE' }),
+	isPatientIdentifierPresent: new ApiResponse({ status: 'IDLE' }),
 };
