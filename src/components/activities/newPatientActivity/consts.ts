@@ -159,4 +159,8 @@ export const initialFields: TFields<TPatientDataFormFieldName> = {
 		value: '',
 		type: 'text',
 	},
+	identifier: {
+		value: '',
+		type: 'text',
+	},
 };

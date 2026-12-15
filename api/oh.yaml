@@ -1558,6 +1558,26 @@ paths:
                 $ref: "#/components/schemas/PatientExaminationDTO"
       security:
       - bearerAuth: []
+    delete:
+      tags:
+      - Examinations
+      operationId: deletePatientExamination
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
   /diseasetypes:
     get:
       tags:
@@ -3807,6 +3827,22 @@ paths:
                 type: boolean
       security:
       - bearerAuth: []
+  /reports:
+    get:
+      tags:
+      - Reports
+      operationId: getReportsList
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReportLauncherDTO"
+      security:
+      - bearerAuth: []
   /reports/exams-list:
     get:
       tags:
@@ -4150,6 +4186,48 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/PatientDTO"
+      security:
+      - bearerAuth: []
+  /patients/search/{identifier}:
+    get:
+      tags:
+      - Patients
+      operationId: searchPatientByIdentifier
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PatientDTO"
+      security:
+      - bearerAuth: []
+  /patients/search/existing/{identifier}:
+    get:
+      tags:
+      - Patients
+      operationId: isPatientIdentifierPresent
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
       security:
       - bearerAuth: []
   /patients/nextcode:
@@ -6342,11 +6420,11 @@ components:
           format: int32
           description: lock
           example: 0
-        female:
+        opd:
           type: boolean
         male:
           type: boolean
-        opd:
+        female:
           type: boolean
         pharmacy:
           type: boolean
@@ -6522,6 +6600,12 @@ components:
           type: boolean
           description: Whether the patient has been anonymized
           readOnly: true
+        identifier:
+          type: string
+          description: Identifier
+          example: P-123
+          maxLength: 20
+          minLength: 0
         status:
           type: string
           description: Status
@@ -7178,12 +7262,10 @@ components:
           example: O
         amount:
           type: number
-          format: double
           description: Bill Amount
           example: 1000
         balance:
           type: number
-          format: double
           description: Bill balance
           example: 1500
         user:
@@ -7537,18 +7619,18 @@ components:
           description: The number of pieces per packet
           example: 100
         inqty:
-          type: number
-          format: double
+          type: integer
+          format: int32
           description: The input quantity of the medical
           example: 340
         outqty:
-          type: number
-          format: double
+          type: integer
+          format: int32
           description: The out quantity of the medical
           example: 8
         minqty:
-          type: number
-          format: double
+          type: integer
+          format: int32
           description: The min quantity of the medical
           example: 15
         lock:
@@ -7897,7 +7979,6 @@ components:
           example: Acetone 99 % 1ltr
         itemAmount:
           type: number
-          format: double
           description: Item amount
           example: 1000
         itemQuantity:
@@ -7944,7 +8025,6 @@ components:
           example: 2020-03-19T14:58:00.000Z
         amount:
           type: number
-          format: double
           description: The payment amount
           example: 500
         user:
@@ -8183,7 +8263,7 @@ components:
         date:
           type: string
           description: The movement date
-          example: 2020-06-24
+          example: 2020-06-24T10:00:00
         quantity:
           type: integer
           format: int32
@@ -8267,9 +8347,9 @@ components:
           description: The ward
         date:
           type: string
-          format: LocalDate
+          format: LocalDateTime
           description: The movement ward's date
-          example: 2020-06-07
+          example: 2020-06-07T10:00:00
         patient:
           $ref: "#/components/schemas/PatientDTO"
           description: The patient in case the movement is associated to a patient
@@ -8293,7 +8373,6 @@ components:
           description: The medical concerned by the movement
         quantity:
           type: number
-          format: double
           description: The quantity of the medical concerned by the movement
           example: 145
         units:
@@ -8351,14 +8430,17 @@ components:
           example: admin
         mustChangePassword:
           type: boolean
-          description: Whether the user must change the password before using the application
+          description: Whether the user must change the password before using the
+            application
         passwordExpired:
           type: boolean
-          description: Whether the password change is required because the password lease has expired
+          description: Whether the password change is required because the password
+            lease has expired
         passwordLeaseDays:
           type: integer
           format: int32
-          description: The configured password lease in days when the policy is active, null otherwise
+          description: "The configured password lease in days, when the lease policy\
+            \ is active"
           example: 90
     LoginRequest:
       type: object
@@ -8374,6 +8456,33 @@ components:
       required:
       - password
       - username
+    ReportLauncherDTO:
+      type: object
+      properties:
+        folder:
+          type: string
+          description: Folder holding the compiled report
+          example: rpt_stat
+          readOnly: true
+        fileName:
+          type: string
+          description: Name of the report file (without extension)
+          example: POI_ByAgeBySex
+          readOnly: true
+        title:
+          type: string
+          description: Localized title of the report
+          example: Patients by age and sex
+          readOnly: true
+        userInputParameters:
+          type: array
+          description: Names of the parameters the user is expected to provide
+          example:
+          - month
+          - year
+          items:
+            type: string
+          readOnly: true
     PriceDTO:
       type: object
       description: Class representing a prices
@@ -8397,7 +8506,6 @@ components:
           maxLength: 100
         price:
           type: number
-          format: double
           description: Price
           example: 1500
         lock:
@@ -8484,7 +8592,8 @@ components:
           description: The note
         field:
           type: string
-          description: "The field of the record that holds the note, only for the anamnesis"
+          description: "The field of the record that holds the note, only for the\
+            \ anamnesis"
           enum:
           - FAMILY_NOTE
           - PAT_CLOSED_NOTE
@@ -8517,13 +8626,12 @@ components:
           description: The medical ward's id
           example: 1
         in_quantity:
-          type: number
-          format: float
+          type: integer
+          format: int32
           description: The in-quantity
           example: 150
         out_quantity:
           type: number
-          format: float
           description: The out-quantity
           example: 89
         lock:

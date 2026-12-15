@@ -31,6 +31,24 @@ export const patients = [
 				]);
 		}
 	}),
+  http.get('/patients/search/{identifier}', async ({ params, response }) => {
+    const identifier = params.identifier;
+    switch (identifier) {
+      case "1":
+        return response(200).json([patientDTO]);
+      case "2":
+        return response(200).json([patientDTO2]);
+      case "fail":
+        return response.untyped(
+          badRequest({ message: "Fail to search patients" }),
+        );
+      default:
+        return response(200).json([patientDTO, patientDTO2]);
+    }
+  }),
+  http.get('/patients/search/existing/{identifier}', async ({ response }) => {
+    return response(200).json(false);
+  }),
 	http.get('/patients/{code}', async ({ params, response }) => {
 		const code = params.code;
 		switch (code) {
@@ -44,7 +62,7 @@ export const patients = [
 				return response(200).json({ ...patientDTO, code: +code });
 		}
 	}),
-	http.delete('/patients/{code}/personal-data', async ({ response }) =>
+  http.delete('/patients/{code}/personal-data', async ({ response }) =>
 		response(200).json(true),
 	),
 	http.get('/patients/{code}/notes', async ({ response }) =>

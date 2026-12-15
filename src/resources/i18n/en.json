@@ -271,7 +271,8 @@
 		"created": "Patient created",
 		"updatesuccessful": "The patient was edit successfully.",
 		"createother": "Add Another Patient",
-		"status": "Status"
+		"status": "Status",
+    "identifier": "Identifier"
 	},
 	"opd": {
 		"newopd": "Create new OPD Visit",
@@ -584,6 +585,8 @@
 		"discardconfirmationmessage": "All unsaved changes will be lost. Continue ?",
 		"emptydataforfilter": "Empty data for the specified filter",
 		"addanotherrow": "Add another operation",
+		"existingidentifier": "Existing identifier",
+		"identifierallreadyused": "The specified identifier is already in use, do you want to continue saving?",
 		"hospitalname": "Your Hospital",
 		"maxlengthexceeded": "Length exceeded. Max. is {{maxLength}}",
 		"retry": "Retry",

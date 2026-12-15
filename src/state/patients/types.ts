@@ -8,4 +8,5 @@ export type IPatientsState = {
 	updatePatient: ApiResponse<PatientDTO>;
 	getCities: ApiResponse<Array<string>>;
 	getPatients: ApiResponse<PagePatientDTO>;
+	isPatientIdentifierPresent: ApiResponse<boolean>;
 };

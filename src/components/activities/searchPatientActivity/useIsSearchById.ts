@@ -14,6 +14,7 @@ export const useIsSearchById = (formik: any): boolean => {
 				'secondName',
 				'birthDate',
 				'address',
+				'identifier'
 			];
 			setIsSearchById(true);
 			keys.forEach((key) => {
