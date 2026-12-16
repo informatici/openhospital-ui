@@ -430,8 +430,7 @@
 		"users": "Utilisateurs & Groupes",
 		"types": "Gérer les types",
 		"hospitalInfo": "Informations sur l'hôpital",
-		"hospital": "Hôpital",
-		"settings": "Paramètres"
+		"hospital": "Hôpital"
 	},
 	"operation": {
 		"newoperation": "Nouvelle opération",
