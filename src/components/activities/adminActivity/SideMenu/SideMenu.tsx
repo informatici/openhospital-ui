@@ -10,6 +10,7 @@ import {
 	People,
 	PersonOff,
 	SupervisedUserCircle,
+	Tune,
 } from '@mui/icons-material';
 import { type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -62,6 +63,10 @@ const SideMenu = () => {
 		{
 			key: 'suppliers',
 			icon: <SupervisedUserCircle fontSize="small" />,
+		},
+		{
+			key: "settings",
+			icon: <Tune fontSize="small" />,
 		},
 		{
 			key: 'users',
