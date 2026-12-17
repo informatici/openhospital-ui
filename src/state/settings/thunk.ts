@@ -7,29 +7,25 @@ const api = new SettingsApi(customConfiguration());
 
 export const getAllSettings = createAsyncThunk(
   "settings/getAll",
+
   async (_, thunkApi) =>
-    api
-      .getAllSettings()
-      .toPromise()
-      .catch((error) => thunkApi.rejectWithValue(error.response)),
+    firstValueFrom(api.getAllSettings()
+    ).catch((error) => thunkApi.rejectWithValue(error.response)),
 );
 
 export const getSettingByCode = createAsyncThunk(
   "settings/getByCode",
   async (code: string, thunkApi) =>
-    api
-      .getSettingByCode({ code })
-      .toPromise()
-      .catch((error) => thunkApi.rejectWithValue(error.response)),
+    firstValueFrom(api.getSettingByCode({ code })
+    ).catch((error) => thunkApi.rejectWithValue(error.response)),
 );
 
 export const getSettingById = createAsyncThunk(
   "settings/getById",
   async (id: number, thunkApi) =>
-    api
-      .getSettingById({ id })
-      .toPromise()
-      .catch((error) => thunkApi.rejectWithValue(error.response)),
+    firstValueFrom(
+      api.getSettingById({ id }),
+    ).catch((error) => thunkApi.rejectWithValue(error.response)),
 );
 
 export const updateSetting = createAsyncThunk(
@@ -46,8 +42,6 @@ export const updateSetting = createAsyncThunk(
 export const resetAllSettings = createAsyncThunk(
   "settings/resetAll",
   async (_, thunkApi) =>
-    api
-      .resetAllSettings()
-      .toPromise()
-      .catch((error) => thunkApi.rejectWithValue(error.response)),
+    firstValueFrom(api.resetAllSettings()
+    ).catch((error) =>thunkApi.rejectWithValue(error.response)),
 );
