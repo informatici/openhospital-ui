@@ -24,6 +24,7 @@ import { patients } from './patients';
 import { permission } from './permission';
 import { pregnantTreatmentType } from './pregnantTreatmentType';
 import { prices } from './prices';
+import { reports } from './reports';
 import { settings } from './settings';
 import { suppliers } from './suppliers';
 import { therapies } from './therapies';
@@ -60,6 +61,7 @@ export * from './patients';
 export * from './permission';
 export * from './pregnantTreatmentType';
 export * from './prices';
+export * from './reports';
 export * from './settings';
 export * from './suppliers';
 export * from './therapies';
@@ -100,6 +102,7 @@ export const interceptors = [
 	...permission,
 	...pregnantTreatmentType,
 	...prices,
+	...reports,
 	...settings,
 	...suppliers,
 	...therapies,
