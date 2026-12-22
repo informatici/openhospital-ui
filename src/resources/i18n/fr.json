@@ -166,44 +166,6 @@
 		"emptylayout": "Aucun widget à afficher."
 	},
 	"patient": {
-		"anonymize": {
-			"button": "",
-			"title": "",
-			"info": "",
-			"anonymized": "",
-			"done": "",
-			"patient": "",
-			"notes": "",
-			"noteserror": "",
-			"source": {
-				"patient": "",
-				"admission": "",
-				"opd": "",
-				"opdprescription": "",
-				"laboratory": "",
-				"therapy": "",
-				"visit": "",
-				"examination": "",
-				"anamnesis": "",
-				"operation": "",
-				"administrativeissue": ""
-			},
-			"field": {
-				"familynote": "",
-				"patclosednote": "",
-				"patopennote": "",
-				"patsurgery": "",
-				"patallergy": "",
-				"pattherapy": "",
-				"patmedicine": "",
-				"patnote": "",
-				"phynutritionabnormal": "",
-				"phybowelabnormal": "",
-				"phydiuresisabnormal": "",
-				"phyperiodabnormal": "",
-				"phyhrtabnormal": ""
-			}
-		},
 		"address": "Adresse",
 		"administrativeissues": "",
 		"birthdate": "Date de naissance",
@@ -455,6 +417,7 @@
 		"managebills": "Gérer les factures",
 		"billrecords": " Les factures enregistrées",
 		"visits": "Visites",
+		"reports": "Rapports",
 		"patients": "Patients",
 		"consultancy": "Consultations",
 		"administration": "Administration",
@@ -467,7 +430,6 @@
 		"telemetry": "Télémétrie",
 		"users": "Utilisateurs & Groupes",
 		"types": "Gérer les types",
-		"patientdata": "",
 		"hospitalInfo": "Informations sur l'hôpital",
 		"hospital": "Hôpital"
 	},
@@ -522,6 +484,37 @@
 			"opd_admission": "OPD/Admission",
 			"admission": "Admission",
 			"opd": "OPD"
+		}
+	},
+	"reports": {
+		"title": "Rapports",
+		"description": "Parcourir les rapports statistiques disponibles ou télécharger les listes d'examinations et de maladies.",
+		"listsTitle": "Listes disponibles",
+		"examsList": "Liste des examens",
+		"diseasesList": "Liste des maladies",
+		"statisticsTitle": "Rapports statistiques",
+		"noReports": "Aucun rapport statistique disponible.",
+		"search": "Rechercher un rapport",
+		"noSearchResults": "Aucun rapport ne correspond à votre recherche.",
+		"download": "Télécharger",
+		"columns": {
+			"name": "Rapport",
+			"actions": "Actions"
+		},
+		"parameters": {
+			"none": "Ce rapport ne requiert aucun paramètre.",
+			"dateFrom": "Date de début",
+			"dateTo": "Date de fin",
+			"month": "Mois",
+			"year": "Année",
+			"format": "Format du fichier"
+		},
+		"errors": {
+			"load": "Impossible de charger les rapports.",
+			"download": "Impossible de télécharger le rapport.",
+			"invalidDateRange": "La date de fin doit être identique ou postérieure à la date de début.",
+			"invalidMonth": "Saisissez un mois compris entre 1 et 12.",
+			"invalidYear": "Saisissez une année supérieure ou égale à 1900."
 		}
 	},
 	"common": {
@@ -966,6 +959,11 @@
 		"userbrowser": {
 			"alreadysoftdeleted": {
 				"msg": "L'utilisateur est déjà défini comme supprimé."
+			}
+		},
+		"stat": {
+			"reporterror": {
+				"msg": "Une erreur s'est produite lors de la génération du rapport."
 			}
 		}
 	},
