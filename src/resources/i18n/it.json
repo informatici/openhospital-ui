@@ -166,46 +166,8 @@
 		"emptylayout": "Nessun widget visualizzato. Inizia aggiungendo widget."
 	},
 	"patient": {
-		"anonymize": {
-			"button": "",
-			"title": "",
-			"info": "",
-			"anonymized": "",
-			"done": "",
-			"patient": "",
-			"notes": "",
-			"noteserror": "",
-			"source": {
-				"patient": "",
-				"admission": "",
-				"opd": "",
-				"opdprescription": "",
-				"laboratory": "",
-				"therapy": "",
-				"visit": "",
-				"examination": "",
-				"anamnesis": "",
-				"operation": "",
-				"administrativeissue": ""
-			},
-			"field": {
-				"familynote": "",
-				"patclosednote": "",
-				"patopennote": "",
-				"patsurgery": "",
-				"patallergy": "",
-				"pattherapy": "",
-				"patmedicine": "",
-				"patnote": "",
-				"phynutritionabnormal": "",
-				"phybowelabnormal": "",
-				"phydiuresisabnormal": "",
-				"phyperiodabnormal": "",
-				"phyhrtabnormal": ""
-			}
-		},
 		"address": "Indirizzo",
-		"administrativeissues": "",
+		"administrativeissues": "Questioni amministrative da risolvere prima di erogare altri servizi",
 		"birthdate": "Data di nascita",
 		"bloodtype": "Gruppo Sanguigno",
 		"city": "Città o provenienza",
@@ -455,6 +417,7 @@
 		"managebills": "Gestisci pagamenti",
 		"billrecords": "Pagamenti",
 		"visits": "Visita",
+		"reports": "Rapporti",
 		"patients": "Pazienti",
 		"consultancy": "Consulenza",
 		"administration": "Amministrazione",
@@ -467,7 +430,6 @@
 		"telemetry": "Telemetria",
 		"users": "Utenti e Gruppi",
 		"types": "Gestisci i Tipi",
-		"patientdata": "",
 		"hospitalInfo": "Informazioni dell'Ospedale",
 		"hospital": "Ospedale"
 	},
@@ -522,6 +484,37 @@
 			"opd_admission": "OPD/Ricovero",
 			"admission": "Ricovero",
 			"opd": "OPD"
+		}
+	},
+	"reports": {
+		"title": "Rapporti",
+		"description": "Sfoglia i rapporti statistici disponibili o scarica gli elenchi degli esami e delle malattie.",
+		"listsTitle": "Elenchi disponibili",
+		"examsList": "Elenco degli esami",
+		"diseasesList": "Elenco delle malattie",
+		"statisticsTitle": "Rapporti statistici",
+		"noReports": "Nessun rapporto statistico disponibile.",
+		"search": "Cerca un rapporto",
+		"noSearchResults": "Nessun rapporto corrisponde alla ricerca.",
+		"download": "Scarica",
+		"columns": {
+			"name": "Rapporto",
+			"actions": "Azioni"
+		},
+		"parameters": {
+			"none": "Questo rapporto non richiede alcun parametro.",
+			"dateFrom": "Data di inizio",
+			"dateTo": "Data di fine",
+			"month": "Mese",
+			"year": "Anno",
+			"format": "Formato del file"
+		},
+		"errors": {
+			"load": "Impossibile caricare i rapporti.",
+			"download": "Impossibile scaricare il rapporto.",
+			"invalidDateRange": "La data di fine deve essere identica o successiva alla data di inizio.",
+			"invalidMonth": "Inserisci un mese compreso tra 1 e 12.",
+			"invalidYear": "Inserisci un anno maggiore o uguale a 1900."
 		}
 	},
 	"common": {
@@ -966,6 +959,11 @@
 		"userbrowser": {
 			"alreadysoftdeleted": {
 				"msg": "L'utente è già stato marcato come rimosso"
+			}
+		},
+		"stat": {
+			"reporterror": {
+				"msg": "Qualcosa è andato storto durante la generazione del report"
 			}
 		}
 	},
